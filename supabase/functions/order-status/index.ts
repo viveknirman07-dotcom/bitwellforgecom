@@ -28,22 +28,14 @@ Deno.serve(async (req) => {
 
     const { data } = await admin()
       .from('orders')
-      .select('id, status, provider, display_currency, display_amount, email, paid_at')
+      .select('status')
       .eq('id', parsed.data.order)
       .maybeSingle()
 
     if (!data) return json({ error: 'Not found' }, 404)
 
-    const [name, domain] = String(data.email).split('@')
-    return json({
-      order_id: data.id,
-      status: data.status,
-      provider: data.provider,
-      currency: data.display_currency,
-      amount: data.display_amount,
-      paid_at: data.paid_at,
-      email_masked: `${name.slice(0, 2)}${'*'.repeat(Math.max(name.length - 2, 1))}@${domain}`,
-    })
+    // Only the coarse status is returned: no amounts, provider, dates or email.
+    return json({ status: data.status })
   } catch (e) {
     console.error('order-status', e)
     return json({ error: 'Unexpected error' }, 500)
