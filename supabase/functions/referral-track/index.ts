@@ -1,8 +1,7 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { z } from 'npm:zod@3.23.8'
 import { admin, clientIp, rateLimit } from '../_shared/db.ts'
-import { capDiscountUsd, hashIp, verifyAttribution } from '../_shared/affiliate.ts'
-import { convertUsd, formatMoney } from '../_shared/money.ts'
+import { hashIp, resolveAffiliateByCode, verifyAttribution } from '../_shared/affiliate.ts'
 
 const TrackSchema = z.object({
   action: z.literal('track').optional(),
@@ -51,46 +50,13 @@ Deno.serve(async (req) => {
         return json({ valid: false, message: 'Enter a valid affiliate code and email address.' })
       }
 
-      const result = await verifyAttribution(parsed.data.ref, parsed.data.code, parsed.data.email, { persist: false })
-      if (!result.ok || !result.affiliate) {
-        return json({
-          valid: false,
-          code: result.code,
-          message: result.message ?? 'That affiliate code is not valid.',
-        })
+      // Only the typed code is checked here. Stored customer attributions are never read
+      // from this public endpoint; they are applied server-side when a paid order is created.
+      const affiliate = parsed.data.code ? await resolveAffiliateByCode(parsed.data.code) : null
+      if (!affiliate || affiliate.status !== 'active') {
+        return json({ valid: false, code: 'code_invalid', message: 'That affiliate code is not valid.' })
       }
-
-      // The discount was decided server-side and bound to this customer.
-      const discountUsd = capDiscountUsd(result.discount_usd ?? 0)
-
-      const currency = (parsed.data.currency ?? 'USD').toUpperCase()
-      let display: { amount: number; currency: string; formatted: string } | null = null
-      try {
-        const converted = await convertUsd(discountUsd, currency)
-        display = {
-          amount: converted.amount,
-          currency,
-          formatted: formatMoney(currency, converted.amount),
-        }
-      } catch (_) {
-        display = null
-      }
-
-      await admin().from('referral_clicks').insert({
-        affiliate_id: result.affiliate.id,
-        code: result.affiliate.code,
-        event: 'validate',
-        landing_path: '/checkout',
-        ip_hash: await hashIp(ip),
-        user_agent: req.headers.get('user-agent'),
-      })
-
-      return json({
-        valid: true,
-        code: result.affiliate.code,
-        discount_usd: discountUsd,
-        display_discount: display,
-      })
+      return json({ valid: true, code: affiliate.code })
     }
 
     /* ---------- Referral link click ---------- */

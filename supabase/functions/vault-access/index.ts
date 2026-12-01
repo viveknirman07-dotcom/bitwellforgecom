@@ -3,7 +3,6 @@ import { z } from 'npm:zod@3.23.8'
 import { admin, clientIp, rateLimit, requireUser } from '../_shared/db.ts'
 
 const BUCKET = 'vault-documents'
-const SIGNED_URL_TTL = 300 // five minutes
 
 const BodySchema = z.object({ document_slug: z.string().trim().min(1).max(80) })
 
@@ -96,10 +95,9 @@ Deno.serve(async (req) => {
       .eq('id', doc.id)
       .single()
 
-    const { data: signed, error } = await db.storage
-      .from(BUCKET)
-      .createSignedUrl(full!.storage_path, SIGNED_URL_TTL)
-    if (error || !signed) return json({ error: 'Could not prepare document' }, 500)
+    // Stream the file only after the live entitlement check above; no reusable link is issued.
+    const { data: file, error } = await db.storage.from(BUCKET).download(full!.storage_path)
+    if (error || !file) return json({ error: 'Could not prepare document' }, 500)
 
     await db.from('downloads').insert({
       user_id: user.id,
@@ -108,7 +106,15 @@ Deno.serve(async (req) => {
       user_agent: req.headers.get('user-agent'),
     })
 
-    return json({ url: signed.signedUrl, expires_in: SIGNED_URL_TTL, title: doc.title })
+    const name = doc.title.replace(/[^\w .-]+/g, '').trim() || 'document'
+    return new Response(file, {
+      headers: {
+        ...corsHeaders,
+        'Content-Type': file.type || 'application/pdf',
+        'Content-Disposition': `attachment; filename="${name}.pdf"`,
+        'Cache-Control': 'no-store, private',
+      },
+    })
   } catch (e) {
     console.error('vault-access', e)
     return json({ error: 'Unexpected error' }, 500)
