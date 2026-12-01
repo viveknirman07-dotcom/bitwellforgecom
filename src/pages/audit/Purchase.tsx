@@ -10,6 +10,7 @@ const Purchase = () => {
   const pay = async (provider: "paypal" | "nowpayments") => {
     if (!form.full_name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) return setError("Please enter your name and a valid email.");
     setBusy(provider); setError("");
+    try { sessionStorage.setItem("bf-audit-email", form.email.trim()); } catch { /* storage unavailable */ }
     try {
       const r = await call<{ approve_url: string }>("audit-checkout", { ...form, provider });
       if (!r.approve_url) throw new Error("The payment page could not be opened. Please try again.");

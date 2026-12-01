@@ -62,7 +62,7 @@ function confirmationHtml(opts: {
       <p style="letter-spacing:.28em;text-transform:uppercase;font-size:11px;color:#c9a227;margin:0 0 18px">Access granted</p>
       <h1 style="font-size:26px;margin:0 0 24px;font-weight:600">Your Forge Vault purchase is confirmed</h1>
       <p style="font-size:15px;line-height:1.8;color:#cfcbc2;margin:0 0 18px">
-        ${opts.name ? `${opts.name}, thank` : 'Thank'} you. Your payment of
+        ${opts.name ? `${escapeHtml(opts.name)}, thank` : 'Thank'} you. Your payment of
         <strong style="color:#f4f1ea">${opts.currency} ${opts.amount}</strong> has been verified and lifetime
         access to the Forge Vault has been issued to this email address.
       </p>
@@ -225,4 +225,8 @@ export async function markOrderFailed(orderId: string, reason: string) {
     .from('orders')
     .update({ status: 'failed', metadata: { failure_reason: reason } })
     .eq('id', orderId)
+}
+
+function escapeHtml(v: string) {
+  return v.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!))
 }

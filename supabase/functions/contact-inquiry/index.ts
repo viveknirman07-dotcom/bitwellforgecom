@@ -1,5 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { sendTemplateEmail } from '../_shared/transactional-email-templates/send-email.ts'
+import { clientIp, rateLimit } from '../_shared/db.ts'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -40,9 +41,7 @@ Deno.serve(async (req) => {
 
   let row = prev
   if (!row) {
-    const since = new Date(Date.now() - 86400000).toISOString()
-    const { count } = await db.from('contact_inquiries').select('id', { count: 'exact', head: true }).eq('email', email).gte('created_at', since)
-    if ((count ?? 0) >= 5) return json({ error: 'Too many enquiries today. Please email business@bitwellforge.com directly.' }, 429)
+    if (!(await rateLimit('contact-inquiry', clientIp(req), 5, 86400))) return json({ error: 'Too many enquiries today. Please email business@bitwellforge.com directly.' }, 429)
     const { data, error } = await db.from('contact_inquiries')
       .insert({ id, full_name: name, email, phone, company: company || null, service, challenge }).select(fields).single()
     if (error?.code === '23505') {

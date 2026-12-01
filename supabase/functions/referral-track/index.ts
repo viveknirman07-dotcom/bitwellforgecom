@@ -51,7 +51,7 @@ Deno.serve(async (req) => {
         return json({ valid: false, message: 'Enter a valid affiliate code and email address.' })
       }
 
-      const result = await verifyAttribution(parsed.data.ref, parsed.data.code, parsed.data.email)
+      const result = await verifyAttribution(parsed.data.ref, parsed.data.code, parsed.data.email, { persist: false })
       if (!result.ok || !result.affiliate) {
         return json({
           valid: false,

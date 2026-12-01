@@ -36,10 +36,10 @@ Deno.serve(async (req) => {
     if (action === 'order') {
       const id = String(body.order_id ?? '')
       if (!UUID.test(id)) return json({ error: 'Invalid order' }, 400)
-      const { data: order } = await db.from('orders').select('id, status').eq('id', id).maybeSingle()
+      const { data: order } = await db.from('orders').select('id, status, email').eq('id', id).maybeSingle()
       if (!order) return json({ error: 'Order not found' }, 404)
       const { data: eng } = await db.from('audit_engagements').select('access_token').eq('order_id', id).maybeSingle()
-      return json({ payment_status: order.status, order_ref: orderRef(id), token: order.status === 'paid' ? eng?.access_token ?? null : null })
+      return json({ payment_status: order.status, order_ref: orderRef(id), token: order.status === 'paid' && String(body.email ?? '').trim().toLowerCase() === String(order.email ?? '').toLowerCase() && String(body.email ?? '').trim() ? eng?.access_token ?? null : null })
     }
 
     const token = String(body.token ?? '')

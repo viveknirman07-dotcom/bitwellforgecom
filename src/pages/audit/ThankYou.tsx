@@ -19,7 +19,7 @@ const ThankYou = () => {
       try {
         // PayPal returns here with its order token; capture and verify server-side.
         if (paypalToken && tries === 0) await call("paypal-capture", { order_id: order, paypal_order_id: paypalToken }).catch(() => null);
-        const s = await call<State>("audit-portal", { action: "order", order_id: order });
+        const s = await call<State>("audit-portal", { action: "order", order_id: order, email: (() => { try { return sessionStorage.getItem("bf-audit-email") ?? ""; } catch { return ""; } })() });
         if (stop) return;
         setState(s);
         if (s.payment_status !== "paid" && !["failed", "expired", "refunded"].includes(s.payment_status) && tries++ < 40) setTimeout(run, 6000);
@@ -45,6 +45,7 @@ const ThankYou = () => {
           <Progress stages={["Payment Confirmed", "Business Information Submission", "Audit Preparation & Delivery"]} done={1} />
           <p className="text-[10px] tracking-[0.25em] uppercase text-muted-foreground mb-2">Order reference</p>
           <p className="font-heading text-2xl text-foreground mb-10">{state.order_ref}</p>
+          {!state.token && <Lead>Your intake link has also been sent to the email address used at checkout.</Lead>}
           {state.token && <Link to={`/audit/intake?t=${state.token}`} className={btn} style={btnStyle}>Complete Your Business Information</Link>}
         </>
       )}
