@@ -45,12 +45,13 @@ Deno.serve(async (req) => {
   const apiKey = Deno.env.get('LOVABLE_API_KEY')
   if (!apiKey) return json({ error: 'The diagnosis service is not configured.' }, 500)
 
-  // Abuse guard: 5 diagnoses per visitor per hour, 300 per day overall.
+  // Sign-in required, then 5 diagnoses per account per hour, 300 per day overall.
+  const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
+  const token = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '')
+  const { data: authData } = token ? await db.auth.getUser(token) : { data: { user: null } }
+  if (!authData?.user) return json({ error: 'Please sign in to generate a diagnosis.' }, 401)
   try {
-    const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
-    const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown'
-    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip))
-    const id = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('')
+    const id = authData.user.id
     const now = new Date()
     const bump = async (bucket: string, key: string, limit: number) => {
       const { data } = await db.from('rate_limits').select('id, hits').eq('bucket', bucket).eq('identifier', key).maybeSingle()

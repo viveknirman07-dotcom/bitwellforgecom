@@ -48,7 +48,7 @@ const Audit = () => {
     <div className="pt-20">
       <section className="section-padding pt-16 md:pt-28 pb-16 md:pb-24">
         <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end">
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-7 xl:col-span-8">
             <ScrollReveal><Eyebrow>Revenue Infrastructure Audit</Eyebrow></ScrollReveal>
             <ScrollReveal delay={150}>
               <h1 className="font-heading text-[36px] md:text-[60px] lg:text-[76px] font-normal text-foreground leading-[1.04] tracking-tightest mb-8 text-balance">
@@ -61,10 +61,10 @@ const Audit = () => {
               </p>
             </ScrollReveal>
           </div>
-          <ScrollReveal delay={400}>
-            <div className="lg:col-span-4 border-t border-gold/20 pt-8">
-              <p className="font-heading text-4xl md:text-5xl text-foreground mb-3">$1,199 <span className="text-sm font-body text-muted-foreground tracking-[0.2em]">USD</span></p>
-              <p className="text-muted-foreground text-sm leading-[1.8] font-light">One fixed fee. Delivered within five to six days, followed by a private findings presentation.</p>
+          <ScrollReveal delay={400} className="lg:col-span-5 xl:col-span-4 w-full">
+            <div className="border-t border-gold/20 pt-8 w-full max-w-[34rem]">
+              <p className="font-heading text-4xl md:text-5xl text-foreground mb-4 whitespace-nowrap flex items-baseline gap-3">$1,199 <span className="text-sm font-body text-muted-foreground tracking-[0.2em]">USD</span></p>
+              <p className="text-muted-foreground text-sm md:text-[15px] leading-[1.8] font-light max-w-[40ch]">One fixed fee. Delivered within five to six days, followed by a private findings presentation.</p>
             </div>
           </ScrollReveal>
         </div>
