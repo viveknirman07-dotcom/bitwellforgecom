@@ -1,6 +1,6 @@
 import * as React from 'npm:react@18.3.1'
 import { Body, Container, Head, Heading, Hr, Html, Link, Preview, Section, Text } from 'npm:@react-email/components@0.0.22'
-import { BrandFooter, BrandHeader, BrandFonts, BODY_FONT, DISPLAY_FONT } from '../email-brand.tsx'
+import { BrandFooter, BrandHeader, BrandFonts, BODY_FONT, DISPLAY_FONT, EMAIL_STYLE } from '../email-brand.tsx'
 import type { TemplateEntry } from './registry.ts'
 
 interface Props {
@@ -28,6 +28,7 @@ const Email = ({ roleTitle, name, email, linkedin, audio, resumeLink, summary, r
     <Body style={main}>
       <Container style={container}>
         <BrandHeader />
+        <Section style={EMAIL_STYLE.content}>
         <Text style={eyebrow}>Candidacy Submission</Text>
         <Heading style={h1}>{roleTitle ?? 'Mandate'}</Heading>
         <Row label="Candidate">{name ?? 'Not provided'}</Row>
@@ -39,6 +40,7 @@ const Email = ({ roleTitle, name, email, linkedin, audio, resumeLink, summary, r
         <Hr style={hr} />
         {reference && <Text style={foot}>Application reference {reference}</Text>}
         <BrandFooter kind="internal" />
+        </Section>
       </Container>
     </Body>
   </Html>
@@ -52,13 +54,13 @@ export const template = {
   previewData: { roleTitle: 'Associate, Account Intelligence', name: 'Jane Doe', email: 'jane@example.com', linkedin: 'https://linkedin.com/in/janedoe', summary: 'Ten years in B2B advisory.', reference: 'abc123' },
 } satisfies TemplateEntry
 
-const main = { backgroundColor: '#ffffff', fontFamily: BODY_FONT, fontWeight: 400 }
-const container = { padding: '32px 28px', maxWidth: '620px' }
-const eyebrow = { fontSize: '12px', letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: '#5b6478', margin: '0 0 8px', fontFamily: BODY_FONT, fontWeight: 500 }
-const h1 = { fontFamily: DISPLAY_FONT, fontWeight: 400, color: '#020E45', fontSize: '26px', margin: '0 0 24px' }
-const row = { borderTop: '1px solid #e3e5eb', padding: '6px 0' }
-const labelS = { fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase' as const, color: '#5b6478', margin: '6px 0 2px', fontFamily: BODY_FONT, fontWeight: 500 }
-const value = { fontSize: '15px', color: '#020E45', margin: '0 0 6px', whiteSpace: 'pre-wrap' as const, overflowWrap: 'anywhere' as const, lineHeight: '24px', fontFamily: BODY_FONT, fontWeight: 400 }
-const link = { color: '#1b3fa0' }
-const hr = { borderColor: '#e3e5eb', margin: '24px 0 12px' }
-const foot = { fontSize: '12px', color: '#8a90a0', fontFamily: BODY_FONT, fontWeight: 400 }
+const main = EMAIL_STYLE.body
+const container = EMAIL_STYLE.container
+const eyebrow = EMAIL_STYLE.label
+const h1 = EMAIL_STYLE.heading
+const row = { margin: '0 0 24px' }
+const labelS = EMAIL_STYLE.label
+const value = { ...EMAIL_STYLE.text, margin: '0', whiteSpace: 'pre-wrap' as const, overflowWrap: 'anywhere' as const }
+const link = { color: '#000000', textDecoration: 'underline' }
+const hr = { border: '0', margin: '24px 0 12px' }
+const foot = EMAIL_STYLE.foot

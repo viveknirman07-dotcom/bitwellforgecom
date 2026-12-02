@@ -1,7 +1,7 @@
 import * as React from 'npm:react@18.3.1'
 import { Body, Button, Container, Head, Heading, Html, Preview, Section, Text } from 'npm:@react-email/components@0.0.22'
 import type { TemplateEntry } from './registry.ts'
-import { BODY_FONT, BrandFonts, BrandFooter, BrandHeader, DISPLAY_FONT, NAVY } from '../email-brand.tsx'
+import { BODY_FONT, BrandFonts, BrandFooter, BrandHeader, DISPLAY_FONT, NAVY, EMAIL_STYLE } from '../email-brand.tsx'
 
 export const WEBSITE_URL = 'https://bitwellforge.com'
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/bitwellforge/'
@@ -43,15 +43,17 @@ export const template = {
   previewData: { name: 'Alex Morgan', roleTitle: 'Associate, Account Intelligence & C-Suite Origination' },
 } satisfies TemplateEntry
 
-const baseButton = { fontFamily: BODY_FONT, fontSize: '13px', fontWeight: 600, lineHeight: '20px', padding: '14px 18px', borderRadius: '4px', textAlign: 'center' as const, textDecoration: 'none', boxSizing: 'border-box' as const, display: 'block' as const }
 const styles = {
-  body: { backgroundColor: '#ffffff', margin: '0', color: NAVY, fontFamily: BODY_FONT },
-  container: { width: '100%', maxWidth: '600px', margin: '24px auto' },
-  content: { padding: '28px 24px' },
-  heading: { fontFamily: DISPLAY_FONT, fontSize: '30px', fontWeight: 400, lineHeight: '36px', color: NAVY, margin: '0 0 28px' },
-  text: { fontFamily: BODY_FONT, fontWeight: 400, fontSize: '14px', lineHeight: '24px', margin: '0 0 20px', color: NAVY },
-  actions: { padding: '8px 0 12px' },
+  body: EMAIL_STYLE.body,
+  container: EMAIL_STYLE.container,
+  content: EMAIL_STYLE.content,
+  h1: EMAIL_STYLE.heading,
+  heading: EMAIL_STYLE.heading,
+  text: { ...EMAIL_STYLE.text, whiteSpace: 'pre-wrap' as const },
+  value: { ...EMAIL_STYLE.text, whiteSpace: 'pre-wrap' as const },
+  label: EMAIL_STYLE.label,
+  primary: EMAIL_STYLE.button,
+  secondary: EMAIL_STYLE.button,
+  actions: { padding: '0' },
   action: { margin: '0 0 12px' },
-  primary: { ...baseButton, backgroundColor: NAVY, color: '#ffffff', border: `1px solid ${NAVY}` },
-  secondary: { ...baseButton, backgroundColor: '#ffffff', color: NAVY, border: `1px solid ${NAVY}` },
 }

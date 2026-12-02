@@ -1,10 +1,9 @@
+import { sendTemplateEmail } from './transactional-email-templates/send-email.ts'
 import { admin, logActivity } from './db.ts'
 import { recordCommission } from './affiliate.ts'
 import { AUDIT_SLUG, fulfillAudit } from './audit.ts'
 
 const SITE_URL = Deno.env.get('SITE_URL') ?? 'https://bitwellforgecom.lovable.app'
-const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY')
-const FROM_EMAIL = Deno.env.get('FROM_EMAIL') ?? 'BitwellForge Support <support@bitwellforge.com>'
 
 async function logEmail(
   recipient: string,
@@ -19,66 +18,29 @@ async function logEmail(
     .insert({ recipient, template, subject, status, error: error ?? null, metadata })
 }
 
-/**
- * Sends a transactional email when a delivery key is configured.
- * Without a key the event is still recorded so nothing is silently lost.
- */
+/** Uses the same email identity as all other company messages. */
 async function sendEmail(
   recipient: string,
   template: string,
   subject: string,
-  html: string,
+  templateData: Record<string, unknown>,
   metadata: Record<string, unknown> = {},
 ) {
-  if (!RESEND_API_KEY) {
-    await logEmail(recipient, template, subject, 'skipped', 'No email delivery key configured', metadata)
-    return
-  }
   try {
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${RESEND_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ from: FROM_EMAIL, to: [recipient], subject, html }),
+    const result = await sendTemplateEmail('purchase_confirmation', recipient, {
+      templateData,
+      idempotencyKey: `purchase-confirmation-${metadata.order_id}`,
+      replyTo: 'support@bitwellforge.com',
     })
-    const body = await res.text()
-    await logEmail(recipient, template, subject, res.ok ? 'sent' : 'failed', res.ok ? undefined : body, metadata)
+    await logEmail(recipient, template, subject, result.sent ? 'sent' : 'skipped', result.sent ? undefined : result.reason, metadata)
   } catch (e) {
     await logEmail(recipient, template, subject, 'failed', String(e), metadata)
   }
 }
 
-function confirmationHtml(opts: {
-  name: string | null
-  currency: string
-  amount: string
-  orderId: string
-}) {
-  return `
-  <div style="font-family:Georgia,'Times New Roman',serif;background:#0b0d10;color:#f4f1ea;padding:40px">
-    <div style="max-width:560px;margin:0 auto">
-      <p style="letter-spacing:.28em;text-transform:uppercase;font-size:11px;color:#c9a227;margin:0 0 18px">Access granted</p>
-      <h1 style="font-size:26px;margin:0 0 24px;font-weight:600">Your Forge Vault purchase is confirmed</h1>
-      <p style="font-size:15px;line-height:1.8;color:#cfcbc2;margin:0 0 18px">
-        ${opts.name ? `${escapeHtml(opts.name)}, thank` : 'Thank'} you. Your payment of
-        <strong style="color:#f4f1ea">${opts.currency} ${opts.amount}</strong> has been verified and lifetime
-        access to the Forge Vault has been issued to this email address.
-      </p>
-      <p style="font-size:15px;line-height:1.8;color:#cfcbc2;margin:0 0 28px">
-        If this is your first purchase, use the password link sent separately to set a password, then sign in.
-      </p>
-      <p style="margin:0 0 32px">
-        <a href="${SITE_URL}/vault" style="display:inline-block;background:#c9a227;color:#0b0d10;text-decoration:none;padding:14px 22px;font-size:13px;letter-spacing:.14em;text-transform:uppercase">Open the Forge Vault</a>
-      </p>
-      <p style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6f6a61;margin:0">
-        Order reference ${opts.orderId.slice(0, 8)}
-      </p>
-    </div>
-  </div>`
+function confirmationData(opts: { name: string | null; currency: string; amount: string; orderId: string }) {
+  return opts
 }
-
 
 /**
  * Ensures an auth user exists for the buyer.
@@ -192,7 +154,7 @@ export async function fulfillOrder(orderId: string) {
       order.email,
       'purchase_confirmation',
       'Your Forge Vault purchase is confirmed',
-      confirmationHtml({
+      confirmationData({
         name: order.full_name,
         currency: String(order.display_currency ?? 'INR'),
         amount: String(order.display_amount ?? order.amount_inr),
@@ -225,8 +187,4 @@ export async function markOrderFailed(orderId: string, reason: string) {
     .from('orders')
     .update({ status: 'failed', metadata: { failure_reason: reason } })
     .eq('id', orderId)
-}
-
-function escapeHtml(v: string) {
-  return v.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!))
 }

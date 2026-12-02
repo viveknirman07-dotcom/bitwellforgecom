@@ -78,3 +78,8 @@
 - [x] Audit purchase flow: payment, intake form, emails, presentation booking
 - [ ] Contact form saves inquiries, sends internal notice and sender confirmation, tested
 - [x] Own findings presentation booking page with real Google Meet links via Google Calendar
+
+## Unified email reference identity
+- [ ] Apply supplied wordmark, light grey body and official font files across all outgoing templates
+- [ ] Replace legacy payment email presentation and verify all email previews at phone and desktop widths
+- [ ] Deploy all affected email senders

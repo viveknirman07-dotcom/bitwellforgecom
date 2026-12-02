@@ -11,9 +11,10 @@ import {
   Html,
   Link,
   Preview,
+  Section,
   Text,
 } from 'npm:@react-email/components@0.0.22'
-import { BrandFooter, BrandHeader, BrandFonts, BODY_FONT, DISPLAY_FONT } from '../email-brand.tsx'
+import { BrandFooter, BrandHeader, BrandFonts, BODY_FONT, DISPLAY_FONT, EMAIL_STYLE } from '../email-brand.tsx'
 
 interface EmailChangeEmailProps {
   siteName: string
@@ -36,12 +37,12 @@ export const EmailChangeEmail = ({
   <Html lang="en" dir="ltr">
     <Head>
       <BrandFonts />
-      <style>{darkModeCss}</style>
     </Head>
     <Preview>Confirm your email change for {siteName}</Preview>
     <Body style={main}>
       <Container style={container}>
         <BrandHeader />
+        <Section style={EMAIL_STYLE.content}>
         <Heading style={h1}>Confirm your email change</Heading>
         <Text style={text}>
           You requested to change your email address for {siteName} from{' '}
@@ -65,6 +66,7 @@ export const EmailChangeEmail = ({
           immediately.
         </Text>
         <BrandFooter kind="account" />
+        </Section>
       </Container>
     </Body>
   </Html>
@@ -72,39 +74,11 @@ export const EmailChangeEmail = ({
 
 export default EmailChangeEmail
 
-const main = { backgroundColor: '#ffffff', fontFamily: BODY_FONT, fontWeight: 400 }
-const container = { padding: '20px 25px' }
-const h1 = {
-  fontFamily: DISPLAY_FONT,
-  fontSize: '22px',
-  fontWeight: 400,
-  color: '#000000',
-  margin: '0 0 20px',
-}
-const text = {
-  fontFamily: BODY_FONT, fontWeight: 400, overflowWrap: 'anywhere' as const,
-  fontSize: '14px',
-  color: '#55575d',
-  lineHeight: '1.5',
-  margin: '0 0 25px',
-}
+const main = EMAIL_STYLE.body
+const container = EMAIL_STYLE.container
+const h1 = EMAIL_STYLE.heading
+const text = EMAIL_STYLE.text
+const button = EMAIL_STYLE.button
+const footer = EMAIL_STYLE.foot
+const codeStyle = { ...EMAIL_STYLE.text, fontSize: '28px' }
 const link = { color: 'inherit', textDecoration: 'underline' }
-const button = {
-  fontFamily: BODY_FONT,
-  backgroundColor: '#000000',
-  color: '#ffffff',
-  fontSize: '14px',
-  border: '1px solid #000000',
-  borderRadius: '8px',
-  padding: '12px 20px',
-  textDecoration: 'none',
-}
-const footer = { fontFamily: BODY_FONT, fontWeight: 400, fontSize: '12px', color: '#999999', margin: '30px 0 0' }
-// Rendered as a text child, which React may HTML-escape: keep this CSS free of >, &, and quotes.
-const darkModeCss = `
-  @media (prefers-color-scheme: dark) {
-    .dm-btn { background-color: #ffffff !important; color: #000000 !important; }
-  }
-  [data-ogsc] .dm-btn { background-color: #ffffff !important; color: #000000 !important; }
-  [data-ogsb] .dm-btn { background-color: #ffffff !important; color: #000000 !important; }
-`

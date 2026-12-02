@@ -1,6 +1,6 @@
 import * as React from 'npm:react@18.3.1'
 import { Body, Container, Head, Heading, Html, Link, Preview, Section, Text } from 'npm:@react-email/components@0.0.22'
-import { BrandFooter, BrandHeader, BrandFonts, BODY_FONT, DISPLAY_FONT, NAVY } from '../email-brand.tsx'
+import { BrandFooter, BrandHeader, BrandFonts, BODY_FONT, DISPLAY_FONT, NAVY, EMAIL_STYLE } from '../email-brand.tsx'
 import type { TemplateEntry } from './registry.ts'
 
 interface Props { name?: string; email?: string; phone?: string; company?: string; service?: string; challenge?: string; reference?: string }
@@ -44,10 +44,16 @@ export const template = {
 } satisfies TemplateEntry
 
 const s = {
-  body: { backgroundColor: '#ffffff', margin: '0', color: NAVY, fontFamily: BODY_FONT },
-  container: { width: '100%', maxWidth: '600px', margin: '24px auto' },
-  content: { padding: '28px 24px' },
-  h1: { fontFamily: DISPLAY_FONT, fontSize: '30px', fontWeight: 400, lineHeight: '36px', color: NAVY, margin: '0 0 24px' },
-  label: { fontFamily: BODY_FONT, fontWeight: 500, fontSize: '11px', letterSpacing: '1.5px', textTransform: 'uppercase' as const, color: NAVY, margin: '0 0 4px' },
-  value: { fontFamily: BODY_FONT, fontWeight: 400, fontSize: '14px', lineHeight: '22px', color: NAVY, margin: '0', whiteSpace: 'pre-wrap' as const },
+  body: EMAIL_STYLE.body,
+  container: EMAIL_STYLE.container,
+  content: EMAIL_STYLE.content,
+  h1: EMAIL_STYLE.heading,
+  heading: EMAIL_STYLE.heading,
+  text: { ...EMAIL_STYLE.text, whiteSpace: 'pre-wrap' as const },
+  value: { ...EMAIL_STYLE.text, whiteSpace: 'pre-wrap' as const },
+  label: EMAIL_STYLE.label,
+  primary: EMAIL_STYLE.button,
+  secondary: EMAIL_STYLE.button,
+  actions: { padding: '0' },
+  action: { margin: '0 0 12px' },
 }

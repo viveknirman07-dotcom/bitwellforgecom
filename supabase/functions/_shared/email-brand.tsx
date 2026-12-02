@@ -1,26 +1,36 @@
 import * as React from 'npm:react@18.3.1'
-import { Hr, Img, Link, Section, Text } from 'npm:@react-email/components@0.0.22'
+import { Img, Link, Section, Text } from 'npm:@react-email/components@0.0.22'
 
-// Shared email-only identity. A single image with a safe light fallback.
-export const NAVY = '#020E45'
-export const MUTED = '#5B6478'
-export const BODY_FONT = "'Montserrat', 'Helvetica Neue', Arial, sans-serif"
-export const DISPLAY_FONT = "'Cormorant Garamond', Georgia, 'Times New Roman', serif"
-export const FONT_LINK = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&family=Montserrat:wght@400;500;600&display=swap'
+import regularBody from './email-assets/Montserrat-Regular.woff.asset.json' with { type: 'json' }
+import regularDisplay from './email-assets/CormorantGaramond-Regular.woff.asset.json' with { type: 'json' }
+import wordmark from './email-assets/bitwellforge-email-wordmark.jpg.asset.json' with { type: 'json' }
+import { Font } from 'npm:@react-email/components@0.0.22'
+
 export const SITE = 'https://www.bitwellforge.com'
 export const PRIVACY_URL = `${SITE}/privacy`
-export const LIGHT_BRAND_URL = `${SITE}/__l5e/assets-v1/27299fd3-4e36-4519-9c2b-6488259c72f1/bitwellforge-brand-light.jpeg`
-export const DARK_BRAND_URL = `${SITE}/__l5e/assets-v1/71f260f8-e772-49c2-85d0-4a81664f2881/bitwellforge-brand-dark.jpeg`
-
-export const BrandFonts = () => <link href={FONT_LINK} rel="stylesheet" />
-
-/** Clients supporting picture/media select dark; clients stripping it retain one light img. */
-export const BrandHeader = ({ mode = 'auto' }: { mode?: 'auto' | 'light' | 'dark' }) => (
-  <Section style={{ margin: '0 0 24px', lineHeight: '0', fontSize: '0' }}>
-    <picture>
-      {mode === 'auto' && <source media="(prefers-color-scheme: dark)" srcSet={DARK_BRAND_URL} type="image/jpeg" />}
-      <Img src={mode === 'dark' ? DARK_BRAND_URL : LIGHT_BRAND_URL} width="600" alt="BitwellForge | The business of better." style={{ display: 'block', width: '100%', maxWidth: '600px', height: 'auto', border: '0' }} />
-    </picture>
+export const NAVY = '#000000'
+export const MUTED = '#444444'
+export const BODY_FONT = "'Montserrat', 'Helvetica Neue', Arial, sans-serif"
+export const DISPLAY_FONT = "'Cormorant Garamond', Georgia, 'Times New Roman', serif"
+export const LIGHT_BRAND_URL = `${SITE}${wordmark.url}`
+export const DARK_BRAND_URL = LIGHT_BRAND_URL
+export const BrandFonts = () => <>
+  <Font fontFamily="Montserrat" fallbackFontFamily="Arial" webFont={{ url: `${SITE}${regularBody.url}`, format: 'woff' }} fontWeight={400} fontStyle="normal" />
+  <Font fontFamily="Cormorant Garamond" fallbackFontFamily="Georgia" webFont={{ url: `${SITE}${regularDisplay.url}`, format: 'woff' }} fontWeight={400} fontStyle="normal" />
+</>
+export const EMAIL_STYLE = {
+  body: { backgroundColor: '#ffffff', margin: '0', fontFamily: BODY_FONT, fontWeight: 400, color: NAVY },
+  container: { width: '100%', maxWidth: '600px', margin: '0 auto', padding: '0', backgroundColor: '#d9d9d9' },
+  content: { padding: '26px 29px 48px', backgroundColor: '#d9d9d9', textAlign: 'left' as const },
+  heading: { fontFamily: DISPLAY_FONT, fontSize: '32px', fontWeight: 400, lineHeight: '38px', margin: '0 0 26px', color: NAVY, letterSpacing: '0' },
+  text: { fontFamily: BODY_FONT, fontWeight: 400, fontSize: '22px', lineHeight: '29.5px', margin: '0 0 30px', color: NAVY, overflowWrap: 'break-word' as const },
+  label: { fontFamily: BODY_FONT, fontWeight: 400, fontSize: '15px', lineHeight: '22px', margin: '0 0 8px', color: MUTED, letterSpacing: '0' },
+  button: { fontFamily: BODY_FONT, fontWeight: 400, fontSize: '18px', lineHeight: '26px', color: NAVY, textDecoration: 'underline', backgroundColor: 'transparent', padding: '0', margin: '0 0 30px', border: '0', borderRadius: '0' },
+  foot: { fontFamily: BODY_FONT, fontWeight: 400, fontSize: '14px', lineHeight: '22px', margin: '30px 0 0', color: MUTED },
+}
+export const BrandHeader = ({ mode: _mode }: { mode?: 'auto' | 'light' | 'dark' }) => (
+  <Section style={{ backgroundColor: '#ffffff', padding: '0', margin: '0', lineHeight: '0', fontSize: '0' }}>
+    <Img src={LIGHT_BRAND_URL} width="600" height="73" alt="BitwellForge" style={{ display: 'block', width: '100%', maxWidth: '600px', height: 'auto', border: '0' }} />
   </Section>
 )
 
@@ -44,11 +54,9 @@ const CONTACT: Record<FooterKind, string> = {
 
 /** Standardized privacy and contact footer. Email preference links are appended automatically by the email service where applicable. */
 export const BrandFooter = ({ kind }: { kind: FooterKind }) => (
-  <Section style={{ paddingTop: '8px' }}>
-    <Hr style={{ borderColor: '#DEE3EB', margin: '24px 0 18px' }} />
-    <Text style={{ fontFamily: BODY_FONT, fontWeight: 500, fontSize: '10px', letterSpacing: '0.12em', textTransform: 'uppercase', color: MUTED, margin: '0 0 8px' }}>About this email</Text>
+  <Section style={{ paddingTop: '36px' }}>
     <Text style={{ fontFamily: BODY_FONT, fontWeight: 400, fontSize: '11px', lineHeight: '18px', color: MUTED, margin: '0 0 12px' }}>{COPY[kind]}</Text>
-    <Text style={{ fontFamily: BODY_FONT, fontWeight: 500, fontSize: '11px', lineHeight: '18px', margin: '0 0 18px' }}>
+    <Text style={{ fontFamily: BODY_FONT, fontWeight: 400, fontSize: '11px', lineHeight: '18px', margin: '0 0 18px' }}>
       <Link href={PRIVACY_URL} style={{ color: NAVY, textDecoration: 'underline' }}>Privacy Policy</Link>
       <span style={{ color: '#B8BECB' }}>{'   /   '}</span>
       <Link href={`mailto:${CONTACT[kind]}`} style={{ color: NAVY, textDecoration: 'underline' }}>Contact Us</Link>

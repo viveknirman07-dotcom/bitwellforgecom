@@ -1,3 +1,4 @@
+import { template as purchaseConfirmation } from './purchase-confirmation.tsx'
 import type * as React from 'npm:react@18.3.1'
 import { template as careerApplication } from './career-application.tsx'
 import { template as applicantConfirmation } from './applicant-confirmation.tsx'
@@ -18,6 +19,7 @@ export interface TemplateEntry {
 }
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
+  'purchase_confirmation': purchaseConfirmation,
   'career-application': careerApplication,
   'applicant-confirmation': applicantConfirmation,
   'contact-inquiry': contactInquiry,
