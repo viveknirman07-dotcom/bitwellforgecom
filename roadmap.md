@@ -80,6 +80,6 @@
 - [x] Own findings presentation booking page with real Google Meet links via Google Calendar
 
 ## Unified email reference identity
-- [ ] Apply supplied wordmark, light grey body and official font files across all outgoing templates
-- [ ] Replace legacy payment email presentation and verify all email previews at phone and desktop widths
-- [ ] Deploy all affected email senders
+- [x] Apply supplied wordmark, light grey body and official font files across all outgoing templates
+- [x] Replace legacy payment email presentation and verify all email previews at phone and desktop widths
+- [x] Deploy all affected email senders
