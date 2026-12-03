@@ -7,6 +7,7 @@ const Email = ({ name, when, meetingUrl, calendarUrl, bookingUrl }: Props) => (
   <AuditEmail preview="Your findings presentation is confirmed." title="Findings Presentation Confirmed"
     cta={[...(meetingUrl ? [{ href: meetingUrl, label: 'Join the Meeting' }] : []), ...(calendarUrl ? [{ href: calendarUrl, label: 'Add to Calendar' }] : [])]}>
     <P>Dear {name?.trim() || 'Client'},</P>
+    <P>Your findings presentation for the Revenue Infrastructure Audit has been scheduled. The meeting details are set out below.</P>
     <Label>Date and time</Label><P>{when ?? 'To be confirmed'}</P>
     <Label>Duration</Label><P>45–60 minutes</P>
     <Label>Meeting link</Label><P>{meetingUrl ?? 'To be confirmed'}</P>

@@ -12,11 +12,12 @@ const Email = ({ name, currency, amount, orderId }: Props) => (
         <BrandHeader />
         <Section style={EMAIL_STYLE.content}>
           <Heading style={EMAIL_STYLE.heading}>Your Forge Vault purchase is confirmed</Heading>
-          <Text style={EMAIL_STYLE.text}>{name ? `${name}, thank` : 'Thank'} you. Your payment of {currency} {amount} has been verified and lifetime access to the Forge Vault has been issued to this email address.</Text>
+          <Text style={EMAIL_STYLE.text}>Dear {name?.trim() || 'Client'},</Text>
+          <Text style={EMAIL_STYLE.text}>Your payment of {currency} {amount} has been verified and lifetime access to the Forge Vault has been issued to this email address.</Text>
           <Text style={EMAIL_STYLE.text}>If this is your first purchase, use the password link sent separately to set a password, then sign in.</Text>
-          <Button href={`${SITE}/vault`} style={EMAIL_STYLE.button}>Open the Forge Vault</Button>
           <Text style={EMAIL_STYLE.label}>Order reference {orderId?.slice(0, 8)}</Text>
-          <BrandFooter kind="account" />
+          <Button href={`${SITE}/vault`} style={EMAIL_STYLE.button}>Open the Forge Vault</Button>
+          <BrandFooter kind="purchase" />
         </Section>
       </Container>
     </Body>

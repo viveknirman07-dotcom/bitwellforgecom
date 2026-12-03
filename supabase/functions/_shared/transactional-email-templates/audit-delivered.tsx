@@ -18,5 +18,5 @@ export const template = {
   component: Email,
   subject: 'Your Revenue Infrastructure Audit Deliverables | BitwellForge',
   displayName: 'Audit delivery',
-  previewData: { name: 'Alex Morgan', token: 'preview', bookingUrl: 'https://cal.com/bitwellforge/findings' },
+  previewData: { name: 'Alex Morgan', token: 'preview', bookingUrl: `${AUDIT_SITE}/audit/findings-presentation?t=preview` },
 } satisfies TemplateEntry

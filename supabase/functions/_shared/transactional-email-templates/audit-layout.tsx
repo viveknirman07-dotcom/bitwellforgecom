@@ -21,7 +21,7 @@ export const AuditEmail = ({ preview, title, children, cta, internal }: {
               <Button href={c.href} style={i === 0 ? a.primary : a.secondary}>{c.label}</Button>
             </Section>
           ))}
-          <BrandFooter kind={internal ? 'contact-internal' : 'contact'} />
+          <BrandFooter kind={internal ? 'contact-internal' : 'audit'} />
         </Section>
       </Container>
     </Body>

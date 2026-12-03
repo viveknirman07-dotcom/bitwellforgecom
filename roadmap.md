@@ -83,3 +83,9 @@
 - [x] Apply supplied wordmark, light grey body and official font files across all outgoing templates
 - [x] Replace legacy payment email presentation and verify all email previews at phone and desktop widths
 - [x] Deploy all affected email senders
+
+## Global outgoing email standard
+- [ ] Audit all templates and sending paths; apply the shared hierarchy, reading order and professional wording
+- [ ] Validate actual rendered HTML, dynamic values, links and readable phone/tablet/desktop layouts
+- [ ] Deploy all affected email functions
+- [ ] Verify received messages in Gmail, Outlook and Apple Mail (requires inbox access)

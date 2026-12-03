@@ -29,15 +29,15 @@ const Email = ({ roleTitle, name, email, linkedin, audio, resumeLink, summary, r
       <Container style={container}>
         <BrandHeader />
         <Section style={EMAIL_STYLE.content}>
-        <Text style={eyebrow}>Candidacy Submission</Text>
-        <Heading style={h1}>{roleTitle ?? 'Mandate'}</Heading>
+        <Heading style={h1}>Application Received</Heading>
+        <Text style={EMAIL_STYLE.text}>A candidate has submitted an application through BitwellForge Careers. Please review the information below.</Text>
+        <Row label="Position">{roleTitle ?? 'Not provided'}</Row>
         <Row label="Candidate">{name ?? 'Not provided'}</Row>
         <Row label="Email">{email ? <Link href={`mailto:${email}`} style={link}>{email}</Link> : 'Not provided'}</Row>
         <Row label="LinkedIn">{linkedin ? <Link href={linkedin} style={link}>{linkedin}</Link> : 'Not provided'}</Row>
         <Row label="Audio brief">{audio ? <Link href={audio} style={link}>{audio}</Link> : 'Not provided'}</Row>
         <Row label="Resume">{resumeLink ? <><Link href={resumeLink} style={link}>Download PDF</Link> (link valid 30 days)</> : 'Not provided'}</Row>
         <Row label="Summary">{summary || 'Not provided'}</Row>
-        <Hr style={hr} />
         {reference && <Text style={foot}>Application reference {reference}</Text>}
         <BrandFooter kind="internal" />
         </Section>
@@ -61,6 +61,6 @@ const h1 = EMAIL_STYLE.heading
 const row = { margin: '0 0 24px' }
 const labelS = EMAIL_STYLE.label
 const value = { ...EMAIL_STYLE.text, margin: '0', whiteSpace: 'pre-wrap' as const, overflowWrap: 'anywhere' as const }
-const link = { color: '#000000', textDecoration: 'underline' }
+const link = EMAIL_STYLE.link
 const hr = { border: '0', margin: '24px 0 12px' }
 const foot = EMAIL_STYLE.foot

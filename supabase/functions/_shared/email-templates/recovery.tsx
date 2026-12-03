@@ -35,14 +35,14 @@ export const RecoveryEmail = ({
         <Section style={EMAIL_STYLE.content}>
         <Heading style={h1}>Reset your password</Heading>
         <Text style={text}>
-          We received a request to reset your password for {siteName}. Click
-          the button below to choose a new password.
+          We received a request to reset your password for {siteName}. Use
+          the link below to choose a new password.
         </Text>
         <Button className="dm-btn" style={button} href={confirmationUrl}>
           Reset Password
         </Button>
         <Text style={footer}>
-          If you didn't request a password reset, you can safely ignore this
+          If you did not request a password reset, you can safely ignore this
           email. Your password will not be changed.
         </Text>
         <BrandFooter kind="account" />
@@ -61,4 +61,4 @@ const text = EMAIL_STYLE.text
 const button = EMAIL_STYLE.button
 const footer = EMAIL_STYLE.foot
 const codeStyle = { ...EMAIL_STYLE.text, fontSize: '28px' }
-const link = { color: 'inherit', textDecoration: 'underline' }
+const link = EMAIL_STYLE.link

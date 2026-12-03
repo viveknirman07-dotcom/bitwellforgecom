@@ -24,7 +24,6 @@ const Email = ({ name, roleTitle }: Props) => (
           <Text style={styles.text}>Please note that this confirmation acknowledges receipt of your application and does not guarantee shortlisting or selection.</Text>
           <Text style={styles.text}>Thank you for taking the time to apply to BitwellForge.</Text>
           <Text style={styles.text}>We appreciate your interest in being part of our work.</Text>
-          <Text style={styles.text}>Regards,<br />BitwellForge Careers</Text>
           <Section style={styles.actions}>
             <Section style={styles.action}><Button href={WEBSITE_URL} style={styles.primary}>Visit Our Website</Button></Section>
             <Section style={styles.action}><Button href={LINKEDIN_URL} style={styles.secondary}>Connect With Us on LinkedIn</Button></Section>

@@ -26,11 +26,11 @@ export const ReauthenticationEmail = ({ token }: ReauthenticationEmailProps) => 
       <Container style={container}>
         <BrandHeader />
         <Section style={EMAIL_STYLE.content}>
-        <Heading style={h1}>Confirm reauthentication</Heading>
-        <Text style={text}>Use the code below to confirm your identity:</Text>
+        <Heading style={h1}>Verify your identity</Heading>
+        <Text style={text}>An identity verification code was requested for your BitwellForge account. Use the code below to continue:</Text>
         <Text style={codeStyle}>{token}</Text>
         <Text style={footer}>
-          This code will expire shortly. If you didn't request this, you can
+          This code will expire shortly. If you did not request this, you can
           safely ignore this email.
         </Text>
         <BrandFooter kind="account" />
@@ -49,4 +49,4 @@ const text = EMAIL_STYLE.text
 const button = EMAIL_STYLE.button
 const footer = EMAIL_STYLE.foot
 const codeStyle = { ...EMAIL_STYLE.text, fontSize: '28px' }
-const link = { color: 'inherit', textDecoration: 'underline' }
+const link = EMAIL_STYLE.link

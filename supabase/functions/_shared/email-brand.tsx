@@ -1,8 +1,12 @@
 import * as React from 'npm:react@18.3.1'
-import { Img, Link, Section, Text } from 'npm:@react-email/components@0.0.22'
+import { Hr, Img, Link, Section, Text } from 'npm:@react-email/components@0.0.22'
 
 import regularBody from './email-assets/Montserrat-Regular.woff.asset.json' with { type: 'json' }
 import regularDisplay from './email-assets/CormorantGaramond-Regular.woff.asset.json' with { type: 'json' }
+import semiboldDisplay from './email-assets/CormorantGaramond-SemiBold.woff.asset.json' with { type: 'json' }
+import boldDisplay from './email-assets/CormorantGaramond-Bold.woff.asset.json' with { type: 'json' }
+import mediumBody from './email-assets/Montserrat-Medium.woff.asset.json' with { type: 'json' }
+import semiboldBody from './email-assets/Montserrat-SemiBold.woff.asset.json' with { type: 'json' }
 import wordmark from './email-assets/bitwellforge-email-wordmark.jpg.asset.json' with { type: 'json' }
 import { Font } from 'npm:@react-email/components@0.0.22'
 
@@ -17,16 +21,24 @@ export const DARK_BRAND_URL = LIGHT_BRAND_URL
 export const BrandFonts = () => <>
   <Font fontFamily="Montserrat" fallbackFontFamily="Arial" webFont={{ url: `${SITE}${regularBody.url}`, format: 'woff' }} fontWeight={400} fontStyle="normal" />
   <Font fontFamily="Cormorant Garamond" fallbackFontFamily="Georgia" webFont={{ url: `${SITE}${regularDisplay.url}`, format: 'woff' }} fontWeight={400} fontStyle="normal" />
+  <Font fontFamily="Cormorant Garamond" fallbackFontFamily="Georgia" webFont={{ url: `${SITE}${semiboldDisplay.url}`, format: 'woff' }} fontWeight={600} fontStyle="normal" />
+  <Font fontFamily="Cormorant Garamond" fallbackFontFamily="Georgia" webFont={{ url: `${SITE}${boldDisplay.url}`, format: 'woff' }} fontWeight={700} fontStyle="normal" />
+  <Font fontFamily="Montserrat" fallbackFontFamily="Arial" webFont={{ url: `${SITE}${mediumBody.url}`, format: 'woff' }} fontWeight={500} fontStyle="normal" />
+  <Font fontFamily="Montserrat" fallbackFontFamily="Arial" webFont={{ url: `${SITE}${semiboldBody.url}`, format: 'woff' }} fontWeight={600} fontStyle="normal" />
 </>
 export const EMAIL_STYLE = {
   body: { backgroundColor: '#ffffff', margin: '0', fontFamily: BODY_FONT, fontWeight: 400, color: NAVY },
   container: { width: '100%', maxWidth: '600px', margin: '0 auto', padding: '0', backgroundColor: '#d9d9d9' },
   content: { padding: '26px 29px 48px', backgroundColor: '#d9d9d9', textAlign: 'left' as const },
-  heading: { fontFamily: DISPLAY_FONT, fontSize: '32px', fontWeight: 400, lineHeight: '38px', margin: '0 0 26px', color: NAVY, letterSpacing: '0' },
-  text: { fontFamily: BODY_FONT, fontWeight: 400, fontSize: '22px', lineHeight: '29.5px', margin: '0 0 30px', color: NAVY, overflowWrap: 'break-word' as const },
-  label: { fontFamily: BODY_FONT, fontWeight: 400, fontSize: '15px', lineHeight: '22px', margin: '0 0 8px', color: MUTED, letterSpacing: '0' },
-  button: { fontFamily: BODY_FONT, fontWeight: 400, fontSize: '18px', lineHeight: '26px', color: NAVY, textDecoration: 'underline', backgroundColor: 'transparent', padding: '0', margin: '0 0 30px', border: '0', borderRadius: '0' },
-  foot: { fontFamily: BODY_FONT, fontWeight: 400, fontSize: '14px', lineHeight: '22px', margin: '30px 0 0', color: MUTED },
+  heading: { fontFamily: DISPLAY_FONT, fontSize: '32px', fontWeight: 600, lineHeight: '38px', margin: '0 0 26px', color: NAVY, letterSpacing: '0' },
+  sectionHeading: { fontFamily: DISPLAY_FONT, fontSize: '25px', fontWeight: 600, lineHeight: '32px', margin: '0 0 16px', color: NAVY, letterSpacing: '0' },
+  text: { fontFamily: BODY_FONT, fontWeight: 400, fontSize: '20px', lineHeight: '31px', margin: '0 0 24px', color: NAVY, overflowWrap: 'anywhere' as const },
+  label: { fontFamily: BODY_FONT, fontWeight: 400, fontSize: '16px', lineHeight: '25px', margin: '0 0 8px', color: MUTED, letterSpacing: '0' },
+  button: { fontFamily: BODY_FONT, fontWeight: 500, fontSize: '18px', lineHeight: '26px', color: NAVY, textDecoration: 'underline', backgroundColor: 'transparent', padding: '0', margin: '0 0 30px', border: '0', borderRadius: '0', maxWidth: '100%', whiteSpace: 'normal' as const, overflowWrap: 'anywhere' as const },
+  foot: { fontFamily: BODY_FONT, fontWeight: 400, fontSize: '16px', lineHeight: '25px', margin: '0 0 24px', color: MUTED, overflowWrap: 'anywhere' as const },
+  legal: { fontFamily: BODY_FONT, fontWeight: 400, fontSize: '14px', lineHeight: '23px', margin: '0 0 14px', color: MUTED, overflowWrap: 'anywhere' as const },
+  link: { fontFamily: BODY_FONT, fontWeight: 500, color: NAVY, textDecoration: 'underline', overflowWrap: 'anywhere' as const },
+  divider: { border: '0', borderTop: '1px solid #b8b8b8', margin: '28px 0 24px' },
 }
 export const BrandHeader = ({ mode: _mode }: { mode?: 'auto' | 'light' | 'dark' }) => (
   <Section style={{ backgroundColor: '#ffffff', padding: '0', margin: '0', lineHeight: '0', fontSize: '0' }}>
@@ -34,9 +46,11 @@ export const BrandHeader = ({ mode: _mode }: { mode?: 'auto' | 'light' | 'dark' 
   </Section>
 )
 
-export type FooterKind = 'recruitment' | 'internal' | 'account' | 'contact' | 'contact-internal'
+export type FooterKind = 'recruitment' | 'internal' | 'account' | 'contact' | 'contact-internal' | 'audit' | 'purchase'
 
 const COPY: Record<FooterKind, string> = {
+  audit: 'You are receiving this email in connection with your Revenue Infrastructure Audit engagement with BitwellForge. Your information is handled under our Privacy Policy.',
+  purchase: 'You are receiving this email because you purchased the Forge Vault from BitwellForge. For information about how we handle personal data, please read our Privacy Policy.',
   recruitment: 'You are receiving this email because you submitted an application to BitwellForge. This message confirms receipt of your application and relates to the recruitment process. For information about how we handle personal data, please read our Privacy Policy.',
   internal: 'This is an internal recruitment notice generated when a candidate submits an application through the BitwellForge Careers page. Candidate data is handled under our Privacy Policy.',
   account: 'You are receiving this email because an action was requested on your BitwellForge account. It is a service message related to account access. For information about how we handle personal data, please read our Privacy Policy.',
@@ -45,6 +59,8 @@ const COPY: Record<FooterKind, string> = {
 }
 
 const CONTACT: Record<FooterKind, string> = {
+  audit: 'support@bitwellforge.com',
+  purchase: 'support@bitwellforge.com',
   recruitment: 'careers@bitwellforge.com',
   internal: 'careers@bitwellforge.com',
   account: 'support@bitwellforge.com',
@@ -52,14 +68,16 @@ const CONTACT: Record<FooterKind, string> = {
   'contact-internal': 'business@bitwellforge.com',
 }
 
-/** Standardized privacy and contact footer. Email preference links are appended automatically by the email service where applicable. */
+/** Shared sign-off and privacy footer; email preferences remain managed by Lovable. */
 export const BrandFooter = ({ kind }: { kind: FooterKind }) => (
-  <Section style={{ paddingTop: '36px' }}>
-    <Text style={{ fontFamily: BODY_FONT, fontWeight: 400, fontSize: '11px', lineHeight: '18px', color: MUTED, margin: '0 0 12px' }}>{COPY[kind]}</Text>
-    <Text style={{ fontFamily: BODY_FONT, fontWeight: 400, fontSize: '11px', lineHeight: '18px', margin: '0 0 18px' }}>
-      <Link href={PRIVACY_URL} style={{ color: NAVY, textDecoration: 'underline' }}>Privacy Policy</Link>
-      <span style={{ color: '#B8BECB' }}>{'   /   '}</span>
-      <Link href={`mailto:${CONTACT[kind]}`} style={{ color: NAVY, textDecoration: 'underline' }}>Contact Us</Link>
+  <Section style={{ paddingTop: '12px', textAlign: 'left' }}>
+    <Text style={EMAIL_STYLE.text}>Regards,<br />{kind === 'recruitment' || kind === 'internal' ? 'BitwellForge Careers' : 'BitwellForge'}</Text>
+    <Hr style={EMAIL_STYLE.divider} />
+    <Text style={EMAIL_STYLE.legal}>BitwellForge<br />Revenue Infrastructure Consulting</Text>
+    <Text style={EMAIL_STYLE.legal}>{COPY[kind]}</Text>
+    <Text style={EMAIL_STYLE.legal}>
+      <Link href={`mailto:${CONTACT[kind]}`} style={EMAIL_STYLE.link}>{CONTACT[kind]}</Link><br />
+      <Link href={PRIVACY_URL} style={EMAIL_STYLE.link}>Privacy Policy</Link>
     </Text>
   </Section>
 )

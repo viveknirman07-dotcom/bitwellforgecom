@@ -20,10 +20,11 @@ const Email = ({ name, email, phone, company, service, challenge, reference }: P
       <Container style={s.container}>
         <BrandHeader />
         <Section style={s.content}>
-          <Text style={s.label}>Contact Enquiry</Text>
-          <Heading style={s.h1}>{service ?? 'General Inquiry'}</Heading>
+          <Heading style={s.h1}>Contact Enquiry Received</Heading>
+          <Text style={s.text}>A new enquiry has been submitted through the BitwellForge website. Please review the details below.</Text>
+          <Field label="Area of interest">{service ?? 'General Inquiry'}</Field>
           <Field label="Name">{name ?? 'Not provided'}</Field>
-          <Field label="Email">{email ? <Link href={`mailto:${email}`} style={{ color: NAVY }}>{email}</Link> : 'Not provided'}</Field>
+          <Field label="Email">{email ? <Link href={`mailto:${email}`} style={EMAIL_STYLE.link}>{email}</Link> : 'Not provided'}</Field>
           <Field label="Phone">{phone ?? 'Not provided'}</Field>
           <Field label="Company">{company || 'Not provided'}</Field>
           <Field label="Current challenge">{challenge ?? 'Not provided'}</Field>

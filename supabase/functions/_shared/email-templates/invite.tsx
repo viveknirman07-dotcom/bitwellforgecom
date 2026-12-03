@@ -31,25 +31,25 @@ export const InviteEmail = ({
     <Head>
       <BrandFonts />
     </Head>
-    <Preview>You've been invited to join {siteName}</Preview>
+    <Preview>You have been invited to join {siteName}</Preview>
     <Body style={main}>
       <Container style={container}>
         <BrandHeader />
         <Section style={EMAIL_STYLE.content}>
-        <Heading style={h1}>You've been invited</Heading>
+        <Heading style={h1}>You have been invited</Heading>
         <Text style={text}>
-          You've been invited to join{' '}
+          You have been invited to join{' '}
           <Link href={siteUrl} style={link}>
             <strong>{siteName}</strong>
           </Link>
-          . Click the button below to accept the invitation and create your
+          . Use the link below to accept the invitation and create your
           account.
         </Text>
         <Button className="dm-btn" style={button} href={confirmationUrl}>
           Accept Invitation
         </Button>
         <Text style={footer}>
-          If you weren't expecting this invitation, you can safely ignore this
+          If you were not expecting this invitation, you can safely ignore this
           email.
         </Text>
         <BrandFooter kind="account" />
@@ -68,4 +68,4 @@ const text = EMAIL_STYLE.text
 const button = EMAIL_STYLE.button
 const footer = EMAIL_STYLE.foot
 const codeStyle = { ...EMAIL_STYLE.text, fontSize: '28px' }
-const link = { color: 'inherit', textDecoration: 'underline' }
+const link = EMAIL_STYLE.link

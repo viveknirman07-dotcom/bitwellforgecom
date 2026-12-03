@@ -40,24 +40,24 @@ export const SignupEmail = ({
         <Section style={EMAIL_STYLE.content}>
         <Heading style={h1}>Confirm your email</Heading>
         <Text style={text}>
-          Thanks for signing up for{' '}
+          An account has been created for you on{' '}
           <Link href={siteUrl} style={link}>
             <strong>{siteName}</strong>
           </Link>
-          !
+          .
         </Text>
         <Text style={text}>
           Please confirm your email address (
           <Link href={`mailto:${recipient}`} style={link}>
             {recipient}
           </Link>
-          ) by clicking the button below:
+          ) using the link below:
         </Text>
         <Button className="dm-btn" style={button} href={confirmationUrl}>
           Verify Email
         </Button>
         <Text style={footer}>
-          If you didn't create an account, you can safely ignore this email.
+          If you did not create an account, you can safely ignore this email.
         </Text>
         <BrandFooter kind="account" />
         </Section>
@@ -75,4 +75,4 @@ const text = EMAIL_STYLE.text
 const button = EMAIL_STYLE.button
 const footer = EMAIL_STYLE.foot
 const codeStyle = { ...EMAIL_STYLE.text, fontSize: '28px' }
-const link = { color: 'inherit', textDecoration: 'underline' }
+const link = EMAIL_STYLE.link

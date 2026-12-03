@@ -6,6 +6,7 @@ interface Props { name?: string; company?: string; email?: string; orderRef?: st
 const Email = ({ name, company, email, orderRef, submittedAt, documents, engagementId }: Props) => (
   <AuditEmail internal preview={`Audit intake received from ${company ?? name ?? 'a client'}`} title="Audit Intake Received"
     cta={[{ href: `${AUDIT_SITE}/audit/admin?id=${engagementId ?? ''}`, label: 'Open Client Record' }]}>
+    <P>A client has submitted the business information required for their Revenue Infrastructure Audit. Please review the saved record and documents.</P>
     <Label>Client</Label><P>{name ?? 'Not provided'}</P>
     <Label>Company</Label><P>{company ?? 'Not provided'}</P>
     <Label>Email</Label><P>{email ?? 'Not provided'}</P>

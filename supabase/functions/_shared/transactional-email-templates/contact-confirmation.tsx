@@ -14,10 +14,9 @@ const Email = ({ name, service }: Props) => (
         <BrandHeader />
         <Section style={s.content}>
           <Heading style={s.h1}>Enquiry Received</Heading>
-          <Text style={s.text}>Dear {name?.trim() || 'there'},</Text>
+          <Text style={s.text}>Dear {name?.trim() || 'Enquirer'},</Text>
           <Text style={s.text}>Thank you for contacting BitwellForge. This confirms that your enquiry regarding {service?.trim() || 'our work'} has been received.</Text>
           <Text style={s.text}>A member of our team will review it and reply to you by email.</Text>
-          <Text style={s.text}>Regards,<br />BitwellForge</Text>
           <BrandFooter kind="contact" />
         </Section>
       </Container>
