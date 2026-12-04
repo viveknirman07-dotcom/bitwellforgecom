@@ -25,3 +25,20 @@ Deno.test('All email templates safely escape supplied names and render plain tex
     await Deno.writeTextFile(`/tmp/browser/email-branding/email-${i}.html`, preview)
   }
 })
+
+Deno.test('Audit actions retain the client token and verified presentation destinations', async () => {
+  const token = 'client-token-123'
+  const meetingUrl = 'https://meet.google.com/test-room-link'
+  const calendarUrl = 'https://calendar.google.com/calendar/event?eid=test-event'
+  const intake = await renderAsync(React.createElement(TEMPLATES['audit-payment-confirmed'].component, { token }))
+  check(intake.includes(`href="https://www.bitwellforge.com/audit/intake?t=${token}"`), 'Intake action lost the client token')
+  const meeting = await renderAsync(React.createElement(TEMPLATES['audit-presentation-confirmed'].component, { meetingUrl, calendarUrl }))
+  check(meeting.includes(`href="${meetingUrl}"`), 'Presentation action changed the supplied meeting link')
+  check(meeting.includes(`href="${calendarUrl}"`), 'Calendar action changed the supplied event link')
+})
+
+Deno.test('Purchase receipt preserves payment values and handles a missing recipient name', async () => {
+  const text = await renderAsync(React.createElement(TEMPLATES.purchase_confirmation.component, { currency: 'USD', amount: '299.00', orderId: '12345678-abcd' }), { plainText: true })
+  check(text.includes('USD 299.00'), 'Receipt changed the supplied payment value')
+  check(!text.includes('undefined') && !text.includes('null'), 'Missing recipient information leaked into the receipt')
+})

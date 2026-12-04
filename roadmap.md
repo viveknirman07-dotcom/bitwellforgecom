@@ -85,7 +85,7 @@
 - [x] Deploy all affected email senders
 
 ## Global outgoing email standard
-- [ ] Audit all templates and sending paths; apply the shared hierarchy, reading order and professional wording
-- [ ] Validate actual rendered HTML, dynamic values, links and readable phone/tablet/desktop layouts
-- [ ] Deploy all affected email functions
+- [x] Audit all templates and sending paths; apply the shared hierarchy, reading order and professional wording
+- [x] Validate actual rendered HTML, dynamic values, links and readable phone/tablet/desktop layouts
+- [x] Deploy all affected email functions
 - [ ] Verify received messages in Gmail, Outlook and Apple Mail (requires inbox access)
