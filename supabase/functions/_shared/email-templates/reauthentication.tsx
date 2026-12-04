@@ -48,5 +48,5 @@ const h1 = EMAIL_STYLE.heading
 const text = EMAIL_STYLE.text
 const button = EMAIL_STYLE.button
 const footer = EMAIL_STYLE.foot
-const codeStyle = { ...EMAIL_STYLE.text, fontSize: '28px' }
+const codeStyle = { ...EMAIL_STYLE.text, fontSize: '24px', letterSpacing: '4px', fontWeight: 500 }
 const link = EMAIL_STYLE.link
