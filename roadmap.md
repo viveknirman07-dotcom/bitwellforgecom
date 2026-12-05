@@ -89,3 +89,10 @@
 - [x] Validate actual rendered HTML, dynamic values, links and readable phone/tablet/desktop layouts
 - [x] Deploy all affected email functions
 - [ ] Verify received messages in Gmail, Outlook and Apple Mail (requires inbox access)
+
+## Compact email design correction
+- [x] Replace grey message panels with light ivory and apply 31px headings, 16px regular body text and compact spacing across all 16 actual templates
+- [x] Deploy every affected sender and run existing email safety, receipt and destination tests
+- [x] Verify all 16 live renderers at 320, 375, 834 and 1280px with custom fonts available and blocked
+- [x] Send enquiry confirmation and internal test emails and confirm two managed sent events
+- [ ] Verify received Gmail mobile messages; awaiting a Gmail test address and received-message evidence. Gmail may substitute Arial/Georgia for custom fonts and apply its own dark-mode colours.
