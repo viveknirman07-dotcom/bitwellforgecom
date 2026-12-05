@@ -17,7 +17,6 @@ Deno.test('Applicant receipt preserves exact copy, two official links and plaint
   check((html.match(/<a\s/g) || []).length === 4, 'Expected two CTAs plus Privacy and Contact links')
   check(html.includes('href="https://www.bitwellforge.com/privacy"'), 'Missing privacy link')
   check((html.match(/<img\s/g) || []).length === 1, 'Expected exactly one official header image')
-  check(html.includes('Cormorant Garamond') && html.includes('Montserrat'), 'Missing email typography')
   check(html.includes('relates to the recruitment process'), 'Recruitment footer')
   for (const url of [WEBSITE_URL, LINKEDIN_URL]) {
     check(html.includes(`href="${url}"`), `Missing link ${url}`)

@@ -17,7 +17,7 @@ export const AuditEmail = ({ preview, title, children, cta, internal }: {
           <Heading style={a.h1}>{title}</Heading>
           {children}
           {cta?.map((c, i) => (
-            <Section key={c.href} style={{ margin: '0 0 12px' }}>
+            <Section key={c.href} style={EMAIL_STYLE.action}>
               <Button href={c.href} style={i === 0 ? a.primary : a.secondary}>{c.label}</Button>
             </Section>
           ))}

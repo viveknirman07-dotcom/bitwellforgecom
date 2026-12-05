@@ -6,7 +6,7 @@ import type { TemplateEntry } from './registry.ts'
 interface Props { name?: string; email?: string; phone?: string; company?: string; service?: string; challenge?: string; reference?: string }
 
 const Field = ({ label, children }: { label: string; children: React.ReactNode }) => (
-  <Section style={{ margin: '0 0 16px' }}>
+  <Section style={EMAIL_STYLE.field}>
     <Text style={s.label}>{label}</Text>
     <Text style={s.value}>{children}</Text>
   </Section>
@@ -51,7 +51,7 @@ const s = {
   h1: EMAIL_STYLE.heading,
   heading: EMAIL_STYLE.heading,
   text: { ...EMAIL_STYLE.text, whiteSpace: 'pre-wrap' as const },
-  value: { ...EMAIL_STYLE.text, whiteSpace: 'pre-wrap' as const },
+  value: { ...EMAIL_STYLE.text, margin: '0', whiteSpace: 'pre-wrap' as const },
   label: EMAIL_STYLE.label,
   primary: EMAIL_STYLE.button,
   secondary: EMAIL_STYLE.button,

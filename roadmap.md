@@ -96,3 +96,9 @@
 - [x] Verify all 16 live renderers at 320, 375, 834 and 1280px with custom fonts available and blocked
 - [x] Send enquiry confirmation and internal test emails and confirm two managed sent events
 - [ ] Verify received Gmail mobile messages; awaiting a Gmail test address and received-message evidence. Gmail may substitute Arial/Georgia for custom fonts and apply its own dark-mode colours.
+
+## December 5 email typography reference
+- [x] Reconcile all app/account templates with the reference sans-serif typography and 16px body, preserving branding and colours
+- [x] Deploy all senders and verify 16 live renderers at mobile, tablet and desktop widths; five existing email tests passed
+- [x] Send enquiry test to bitwellforge@gmail.com and verify received Gmail mobile appearance using IMG_4887.png and IMG_4888.png
+- [ ] Verify received account, recruitment, payment and audit messages in Gmail desktop and other clients; only the enquiry Gmail mobile screenshots were supplied

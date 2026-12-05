@@ -43,5 +43,5 @@ const s = {
   primary: EMAIL_STYLE.button,
   secondary: EMAIL_STYLE.button,
   actions: { padding: '0' },
-  action: { margin: '0 0 12px' },
+  action: EMAIL_STYLE.action,
 }
