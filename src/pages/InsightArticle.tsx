@@ -7,6 +7,7 @@ import ReadingProgress from "@/components/ReadingProgress";
 import { useSEO } from "@/hooks/use-seo";
 import { readingTime, sectionHeadings, relatedArticles } from "@/lib/insights";
 import { editorialVisualFor } from "@/lib/editorial-visuals";
+import { insightLinks } from "@/lib/insight-links";
 
 const MetaDot = () => (
   <span aria-hidden className="inline-block h-1 w-1 rounded-full bg-muted-foreground/40" />
@@ -36,7 +37,7 @@ const InsightArticle = () => {
           "@type": "Article",
           headline: article.title,
           description: article.excerpt,
-          datePublished: toIsoDate(article.date),
+          datePublished: "publishedOn" in article ? article.publishedOn : toIsoDate(article.date),
           articleSection: article.category,
           author: { "@type": "Organization", name: "BitwellForge" },
           publisher: {
@@ -154,7 +155,7 @@ const InsightArticle = () => {
                     key={i}
                     className="text-foreground/85 leading-[1.9] text-[16px] md:text-[17px] font-light"
                   >
-                    {p}
+                    {insightLinks(p)}
                   </p>
                 );
               })}

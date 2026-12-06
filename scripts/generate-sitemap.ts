@@ -16,7 +16,10 @@ const matchAll = (file: string, pattern: RegExp) => {
   return [...source.matchAll(pattern)].map((m) => m[1]);
 };
 
-const articleSlugs = matchAll("src/pages/Insights.tsx", /slug:\s*"([^"]+)"/g);
+const articleSlugs = [
+  ...matchAll("src/data/december-insights.ts", /slug:\s*"([^"]+)"/g),
+  ...matchAll("src/pages/Insights.tsx", /slug:\s*"([^"]+)"/g),
+];
 const caseStudyIds = matchAll("src/lib/case-studies-data.ts", /^\s{4}id:\s*"([^"]+)"/gm);
 const serviceSlugs = matchAll("src/data/services.ts", /^\s{2}"([a-z0-9-]+)":\s*\{/gm);
 
@@ -24,12 +27,11 @@ const entries: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/about", changefreq: "monthly", priority: "0.8" },
   { path: "/services", changefreq: "monthly", priority: "0.9" },
+  { path: "/audit", changefreq: "monthly", priority: "0.9" },
   { path: "/case-studies", changefreq: "monthly", priority: "0.8" },
   { path: "/process", changefreq: "monthly", priority: "0.7" },
   { path: "/insights", changefreq: "weekly", priority: "0.8" },
   { path: "/careers", changefreq: "monthly", priority: "0.6" },
-  { path: "/forge-vault", changefreq: "monthly", priority: "0.7" },
-  { path: "/affiliate", changefreq: "monthly", priority: "0.6" },
   { path: "/contact", changefreq: "monthly", priority: "0.7" },
   ...serviceSlugs.map((slug) => ({
     path: `/services/${slug}`,

@@ -6,8 +6,10 @@ import Eyebrow from "@/components/Eyebrow";
 import { useSEO } from "@/hooks/use-seo";
 import { readingTime } from "@/lib/insights";
 import insightImage from "@/assets/photos/system-insights.jpg";
+import { decemberInsights } from "@/data/december-insights";
 
 export const articles = [
+  ...decemberInsights,
   {
     slug: "the-cost-of-an-undecided-offer",
     title: "The Cost of an Undecided Offer",
