@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 
 export function useDarkMode() {
   const [isDark, setIsDark] = useState(() => {
-    if (typeof window === "undefined") return true;
+    if (typeof window === "undefined") return false;
     const stored = localStorage.getItem("bwf-theme");
     if (stored) return stored === "dark";
-    return true; // deep navy dark theme by default
+    return false; // bright theme by default on every device
   });
 
   useEffect(() => {
