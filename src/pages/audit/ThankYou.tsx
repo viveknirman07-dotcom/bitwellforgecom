@@ -5,6 +5,7 @@ import { Lead, Note, Page, Progress, btn, call , btnStyle } from "./shared";
 import { useAuth } from "@/hooks/use-auth";
 
 type State = { payment_status: string; order_ref: string; token: string | null };
+type OwnedState = { userId: string; orderId: string; value: State };
 
 const ThankYou = () => {
   useSEO({ title: "Audit Confirmed | BitwellForge", description: "Your Revenue Infrastructure Audit payment.", canonicalPath: "/audit/thank-you" });
@@ -12,26 +13,32 @@ const ThankYou = () => {
   const { user, loading: authLoading } = useAuth();
   const order = params.get("order") ?? "";
   const paypalToken = params.get("token");
-  const [state, setState] = useState<State | null>(null);
+  const [loaded, setLoaded] = useState<OwnedState | null>(null);
   const [error, setError] = useState("");
+  const state = !authLoading && user && loaded?.userId === user.id && loaded.orderId === order ? loaded.value : null;
 
   useEffect(() => {
     let stop = false, tries = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    setLoaded(null);
+    setError("");
     const run = async () => {
+      if (stop) return;
       try {
         setError("");
         // PayPal returns here with its order token; capture and verify server-side.
         if (paypalToken && tries === 0) await call("paypal-capture", { order_id: order, paypal_order_id: paypalToken }).catch(() => null);
+        if (stop) return;
         const s = await call<State>("audit-portal", { action: "order", order_id: order });
         if (stop) return;
-        setState(s);
-        if (s.payment_status !== "paid" && !["failed", "expired", "refunded"].includes(s.payment_status) && tries++ < 40) setTimeout(run, 6000);
+        setLoaded({ userId: user.id, orderId: order, value: s });
+        if (s.payment_status !== "paid" && !["failed", "expired", "refunded"].includes(s.payment_status) && tries++ < 40) timer = setTimeout(run, 6000);
       } catch (e) { if (!stop) setError((e as Error).message); }
     };
     if (!authLoading && user && order) run();
     else if (!authLoading && !user) setError("Please sign in with your verified checkout email to view this order.");
     else if (!order) setError("This page needs an order reference.");
-    return () => { stop = true; };
+    return () => { stop = true; clearTimeout(timer); };
   }, [order, paypalToken, user, authLoading]);
 
   const paid = state?.payment_status === "paid";

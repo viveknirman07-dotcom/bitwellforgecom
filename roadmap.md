@@ -1,4 +1,5 @@
 ## Selected security findings
+- [x] Clear audit confirmation credentials when the signed-in account changes; verify the review follow-up
 - [x] Secure checkout ownership and paid-access assignment
 - [x] Restrict booking invitations, inquiry status changes, entitlement checks and purchase-status lookups
 - [x] Enforce affiliate approval and immediate resource-access revocation
