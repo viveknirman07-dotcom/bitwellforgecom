@@ -17,4 +17,8 @@ describe("public sitemap eligibility", () => {
   it("excludes private audit journey pages", () => {
     expect(paths.filter((path) => path.startsWith("/audit/"))).toEqual([]);
   });
+  it("includes both new December research briefings", () => {
+    expect(paths).toContain("/insights/cash-flow-management-service-businesses-revenue-to-cash-gap");
+    expect(paths).toContain("/insights/ai-automation-roi-service-businesses-accepted-output");
+  });
 });

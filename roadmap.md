@@ -1,7 +1,7 @@
 ## December 2026 Insights and sitemap
-- [ ] Remove deleted public pages from sitemap generation and include the Revenue Infrastructure Audit
-- [ ] Research and publish two original, sourced December 2026 Insights
-- [ ] Verify article reading flows, source links and regenerated sitemap
+- [x] Remove deleted public pages from sitemap generation and include the Revenue Infrastructure Audit
+- [x] Add two original, sourced December 2026 Insights to the site; live publishing remains a separate action
+- [x] Verify article reading flows, source links and regenerated sitemap on phone, tablet and desktop
 
 ## Detailed About expansion
 - [x] Expand About with substantive firm and approach detail and four existing visuals in separate placements
