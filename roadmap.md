@@ -1,3 +1,8 @@
+## Generative editorial artwork
+- [ ] Replace all public editorial artwork, including the opening artwork and formerly protected compositions, using distinct contextual halftone forms
+- [ ] Preserve content, image dimensions, existing interactions and informative audit diagrams
+- [ ] Verify vector sharpness, unique compositions, light/dark presentation and responsive layouts
+
 ## Living halftone-wave artwork
 - [x] Prepare genuinely animated monochrome artwork matching the supplied dot-wave reference
 - [x] Place below the homepage introduction; preserve the existing opening visual and other sections

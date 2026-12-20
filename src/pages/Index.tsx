@@ -1,3 +1,4 @@
+import { halftoneArtwork, halftoneDescription } from "@/lib/halftone-artwork";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
@@ -6,18 +7,6 @@ import { useSEO } from "@/hooks/use-seo";
 import HalftoneWave from "@/components/home/HalftoneWave";
 import { articles } from "@/pages/Insights";
 import { caseStudies } from "@/lib/case-studies-data";
-import heroWide from "@/assets/photos/horizon-hero-wide.jpg";
-import heroSquare from "@/assets/photos/horizon-hero-square.jpg";
-import revImg from "@/assets/photos/system-revenue.jpg";
-import strategyImg from "@/assets/photos/system-strategy.jpg";
-import operationsImg from "@/assets/photos/system-operations.jpg";
-import acquisitionImg from "@/assets/photos/system-acquisition.jpg";
-import processImg from "@/assets/photos/system-process.jpg";
-import insightsImg from "@/assets/photos/system-insights.jpg";
-import visibilityImg from "@/assets/photos/system-visibility.jpg";
-import practiceVisual from "@/assets/photos/editorial/column-compass.jpg";
-import insightsVisual from "@/assets/photos/editorial/archive-drawers.jpg";
-import signalVisual from "@/assets/photos/editorial/signal-tower.jpg";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const wrap = "max-w-[1920px] mx-auto px-5 md:px-12 lg:px-[13.5%]";
@@ -58,8 +47,6 @@ const Reveal = ({ children, delay = 0, className = "" }: { children: React.React
   );
 };
 
-const storyLarge = [acquisitionImg, strategyImg, operationsImg, processImg, visibilityImg, insightsImg, revImg];
-const storySmall = [revImg, processImg, visibilityImg, strategyImg, insightsImg, acquisitionImg, operationsImg];
 const STORY_HOLD = 3000;
 const STORY_SLIDE = 1200;
 const STORY_EASE = "cubic-bezier(0.76, 0, 0.24, 1)";
@@ -168,7 +155,7 @@ const ClientStories = () => {
           <Track style={trackStyle} className="w-[60%] md:w-[72%] aspect-[225/243] mb-5">
             {slides.map((c, i) => (
               <div key={i} {...cell(i)} className="w-full h-full shrink-0">
-                <img src={storySmall[(i % total) % storySmall.length]} alt="" loading={i < 2 ? "eager" : "lazy"} decoding="async" width={1536} height={1024} className="w-full h-full object-cover" />
+                <img src={halftoneArtwork(`home/client-detail/${c.id}`, 225 / 243)} alt="" loading={i < 2 ? "eager" : "lazy"} decoding="async" width={1536} height={1024} className="w-full h-full object-cover" />
               </div>
             ))}
           </Track>
@@ -187,7 +174,7 @@ const ClientStories = () => {
             <Track style={trackStyle} className="aspect-[930/484]">
               {slides.map((c, i) => (
                 <div key={i} aria-hidden className="w-full h-full shrink-0 overflow-hidden">
-                  <img src={storyLarge[(i % total) % storyLarge.length]} alt="" loading={i < 2 ? "eager" : "lazy"} decoding="async" width={1536} height={1024}
+                  <img src={halftoneArtwork(`home/client-architecture/${c.id}`, 930 / 484)} alt="" loading={i < 2 ? "eager" : "lazy"} decoding="async" width={1536} height={1024}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
                 </div>
               ))}
@@ -208,7 +195,6 @@ const ArrowLink = ({ to, children, className = "" }: { to: string; children: Rea
 );
 
 const perspectiveLabels = ["Insight", "Analysis", "Trends"];
-const perspectiveImgs = [strategyImg, operationsImg, insightsImg];
 
 const Index = () => {
   const reduced = useReducedMotion();
@@ -229,8 +215,8 @@ const Index = () => {
       <section className="relative mt-[72px] lg:mt-[113px]">
         <div data-opening-hero className="relative w-full aspect-[10/9] md:aspect-[2/1] md:max-h-[78svh] overflow-hidden bg-primary">
           <picture>
-            <source media="(min-width: 768px)" srcSet={heroWide} />
-            <motion.img src={heroSquare} alt="A cobalt semicircle rising over a luminous horizon on deep navy" width={1254} height={1254} fetchPriority="high" decoding="async"
+            <source media="(min-width: 768px)" srcSet={halftoneArtwork("opening/expanding-commercial-horizon", 2)} />
+            <motion.img src={halftoneArtwork("opening/expanding-commercial-horizon", 10 / 9)} alt="An expansive folded halftone ribbon on midnight navy" width={1254} height={1254} fetchPriority="high" decoding="async"
               className="absolute inset-0 w-full h-full object-cover object-center" />
           </picture>
         </div>
@@ -274,7 +260,7 @@ const Index = () => {
                     </div>
                   </div>
                   <div className="md:col-span-2 md:col-start-11 justify-self-end w-20 md:w-[108px] aspect-square overflow-hidden">
-                    <img src={perspectiveImgs[i]} alt="" aria-hidden loading="lazy" width={1536} height={1024} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                    <img src={halftoneArtwork(`home/perspective/${a.slug}`, 1)} alt="" aria-hidden loading="lazy" width={1536} height={1024} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                   </div>
                 </Link>
               </li>
@@ -287,18 +273,18 @@ const Index = () => {
       <section className="pb-24 md:pb-32 overflow-hidden">
         <div className={`${wrap} grid grid-cols-12 gap-y-10 md:gap-x-6`}>
           <div className="col-span-12 md:col-span-6 relative h-[360px] md:h-[440px]">
-            <Reveal className="absolute left-[30%] md:left-[30%] top-0 w-[52%] md:w-[48%] aspect-[224/280]"><img src={strategyImg} alt="" aria-hidden loading="lazy" width={1536} height={1024} className="w-full h-full object-cover" /></Reveal>
+            <Reveal className="absolute left-[30%] md:left-[30%] top-0 w-[52%] md:w-[48%] aspect-[224/280]"><img src={halftoneArtwork("home/connected-practice", 224 / 280)} alt="" aria-hidden loading="lazy" width={1536} height={1024} className="w-full h-full object-cover" /></Reveal>
             <Reveal delay={0.15} className="absolute left-[8%] md:left-[10%] top-[34%] w-[52%] md:w-[48%]">
-              <div className="aspect-[224/280] overflow-hidden"><img src={practiceVisual} alt="" aria-hidden loading="lazy" width={1536} height={1024} className="w-full h-full object-cover object-[52%_center]" /></div>
+              <div className="aspect-[224/280] overflow-hidden"><img src={halftoneArtwork("home/commercial-relationships", 224 / 280)} alt="" aria-hidden loading="lazy" width={1536} height={1024} className="w-full h-full object-cover object-[52%_center]" /></div>
               <ArrowLink to="/about" className="mt-2">Meet the practice</ArrowLink>
             </Reveal>
           </div>
           <div className="col-span-12 md:col-span-6 relative h-[420px] md:h-[560px] md:mt-40">
             <Reveal className="absolute left-0 top-0 w-[70%] md:w-[60%]">
-              <div className="aspect-[342/428] overflow-hidden"><img src={insightsVisual} alt="" aria-hidden loading="lazy" width={1536} height={1024} className="w-full h-full object-cover object-[45%_center]" /></div>
+              <div className="aspect-[342/428] overflow-hidden"><img src={halftoneArtwork("home/research-structure", 342 / 428)} alt="" aria-hidden loading="lazy" width={1536} height={1024} className="w-full h-full object-cover object-[45%_center]" /></div>
               <ArrowLink to="/insights" className="mt-2">Recent insights</ArrowLink>
             </Reveal>
-            <Reveal delay={0.15} className="absolute right-[4%] md:right-[8%] top-[58%] w-[40%] aspect-[224/280]"><img src={signalVisual} alt="" aria-hidden loading="lazy" width={1536} height={1024} className="w-full h-full object-cover object-center" /></Reveal>
+            <Reveal delay={0.15} className="absolute right-[4%] md:right-[8%] top-[58%] w-[40%] aspect-[224/280]"><img src={halftoneArtwork("home/knowledge-signal", 224 / 280)} alt="" aria-hidden loading="lazy" width={1536} height={1024} className="w-full h-full object-cover object-center" /></Reveal>
           </div>
           <div className="col-span-12 md:col-span-6 md:row-start-2 md:-mt-40">
             <Reveal><p className={`${cap} mb-6`}>Be part of our team</p></Reveal>

@@ -1,3 +1,4 @@
+import { halftoneArtwork, halftoneDescription } from "@/lib/halftone-artwork";
 import { useMemo, useState } from "react";
 import ScrollReveal from "@/components/ScrollReveal";
 import CaseStudyExplorer from "@/components/CaseStudyExplorer";
@@ -5,7 +6,8 @@ import Eyebrow from "@/components/Eyebrow";
 import { caseStudies, caseStudyCategories } from "@/lib/case-studies-data";
 import { cn } from "@/lib/utils";
 import { useSEO } from "@/hooks/use-seo";
-import caseImage from "@/assets/photos/system-cases.jpg";
+
+const caseImage = halftoneArtwork("casestudies/system-cases");
 
 type Filter = "All" | (typeof caseStudyCategories)[number];
 
@@ -47,7 +49,7 @@ const CaseStudies = () => {
             </p>
           </ScrollReveal>
           <div className="mt-12 md:mt-16 aspect-[16/7] overflow-hidden">
-            <img src={caseImage} alt="Different bridge structures spanning the same quarry, each with a distinct engineered solution" width={1536} height={1024} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+            <img src={caseImage} alt={halftoneDescription} width={1536} height={1024} loading="lazy" decoding="async" className="h-full w-full object-cover" />
           </div>
         </div>
       </section>

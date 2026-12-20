@@ -1,28 +1,12 @@
+import { halftoneArtwork, halftoneDescription } from "@/lib/halftone-artwork";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
 import IdealFor from "@/components/services/IdealFor";
 import { serviceData, type ServiceSlug } from "@/data/services";
 import { useSEO } from "@/hooks/use-seo";
-import strategyImg from "@/assets/photos/system-strategy.jpg";
-import revenueImg from "@/assets/photos/system-revenue.jpg";
-import performanceImg from "@/assets/photos/system-performance.jpg";
-import acquisitionImg from "@/assets/photos/system-acquisition.jpg";
-import visibilityImg from "@/assets/photos/system-visibility.jpg";
-import operationsImg from "@/assets/photos/system-operations.jpg";
-import knowledgeImg from "@/assets/photos/system-knowledge.jpg";
-import productImg from "@/assets/photos/system-product.jpg";
 
-const serviceImages: Record<ServiceSlug, { src: string; alt: string }> = {
-  "growth-strategy": { src: strategyImg, alt: "Layered physical architectural model assembled to plan a connected structure" },
-  "sales-systems": { src: revenueImg, alt: "Load-bearing beams and cross bracing beneath a structural bridge" },
-  "performance-marketing": { src: performanceImg, alt: "Adjustable testing fins in a daylight-lit wind tunnel" },
-  "lead-generation": { src: acquisitionImg, alt: "Engineered railway routes converging at a concrete viaduct junction" },
-  linkedin: { src: knowledgeImg, alt: "Ordered stone and steel archive preserving accumulated knowledge" },
-  "ai-automation": { src: operationsImg, alt: "Connected mechanical turbines and conduits in a working plant" },
-  seo: { src: visibilityImg, alt: "Limestone library atrium with a distinct structural spine between repeating bays" },
-  "digital-products": { src: productImg, alt: "Modular paper folios assembled on a precision production line" },
-};
+
 
 const Eyebrow = ({ children }: { children: React.ReactNode }) => (
   <p className="text-[10px] tracking-[0.28em] uppercase text-[hsl(var(--eyebrow-color))] font-medium mb-3">
@@ -88,7 +72,6 @@ const ServiceDetail = () => {
     );
   }
 
-  const serviceImage = serviceImages[slug as ServiceSlug];
 
   return (
     <div className="pt-20">
@@ -119,7 +102,7 @@ const ServiceDetail = () => {
           {/* ── Photographic context */}
           <ScrollReveal delay={200}>
             <div className="mb-12 aspect-[16/9] overflow-hidden">
-              <img src={serviceImage.src} alt={serviceImage.alt} width={1536} height={1024} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+              <img src={halftoneArtwork(`service/${slug}`)} alt={halftoneDescription} width={1536} height={1024} loading="lazy" decoding="async" className="h-full w-full object-cover" />
             </div>
           </ScrollReveal>
 

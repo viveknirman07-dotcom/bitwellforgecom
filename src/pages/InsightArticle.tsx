@@ -6,7 +6,7 @@ import Eyebrow from "@/components/Eyebrow";
 import ReadingProgress from "@/components/ReadingProgress";
 import { useSEO } from "@/hooks/use-seo";
 import { readingTime, sectionHeadings, relatedArticles } from "@/lib/insights";
-import { editorialVisualFor } from "@/lib/editorial-visuals";
+import { halftoneArtwork, halftoneDescription } from "@/lib/halftone-artwork";
 import { insightLinks } from "@/lib/insight-links";
 
 const MetaDot = () => (
@@ -111,7 +111,7 @@ const InsightArticle = () => {
                 {article.title}
               </h1>
               <figure className="mt-10 md:mt-12 aspect-[3/2] overflow-hidden bg-muted">
-                <img src={editorialVisualFor(article.category).src} alt={editorialVisualFor(article.category).alt} width={1536} height={1024} loading="eager" decoding="async" className="h-full w-full object-cover" />
+                <img src={halftoneArtwork(`insight/${article.category}/${article.slug}`)} alt={halftoneDescription} width={1536} height={1024} loading="eager" decoding="async" className="h-full w-full object-cover" />
               </figure>
             </header>
           </ScrollReveal>

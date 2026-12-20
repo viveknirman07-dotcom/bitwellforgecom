@@ -1,19 +1,11 @@
+import { halftoneArtwork, halftoneDescription } from "@/lib/halftone-artwork";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import type { CaseStudy } from "@/lib/case-studies-data";
 import { cn } from "@/lib/utils";
-import revImg from "@/assets/photos/system-revenue.jpg";
-import strategyImg from "@/assets/photos/system-strategy.jpg";
-import operationsImg from "@/assets/photos/system-operations.jpg";
-import acquisitionImg from "@/assets/photos/system-acquisition.jpg";
-import processImg from "@/assets/photos/system-process.jpg";
-import insightsImg from "@/assets/photos/system-insights.jpg";
-import visibilityImg from "@/assets/photos/system-visibility.jpg";
 
-/* Same image rotation the homepage client stories use, keyed by the study's position in the full archive. */
-const images = [acquisitionImg, strategyImg, operationsImg, processImg, visibilityImg, insightsImg, revImg];
 const HOLD = 4000;
 const SLIDE = 1200;
 const EASE = "cubic-bezier(0.76, 0, 0.24, 1)";
@@ -41,7 +33,7 @@ const CaseStudyExplorer = ({ studies, archiveIndex }: Props) => {
     if (total < 2) return;
     const next = studies[(idx + 1) % total];
     const image = new Image();
-    image.src = images[archiveIndex(next) % images.length];
+    image.src = halftoneArtwork(`archive/case/${next.id}`);
     image.decode?.().catch(() => {});
   }, [idx, total, studies, archiveIndex]);
 
@@ -134,7 +126,7 @@ const CaseStudyExplorer = ({ studies, archiveIndex }: Props) => {
                   </h2>
                   <div className="mt-8 grid grid-cols-1 sm:grid-cols-12 gap-6 sm:gap-8">
                     <div className="sm:col-span-8 aspect-[4/3] sm:aspect-[16/11] overflow-hidden">
-                      <img src={images[a % images.length]} alt="" loading={i < 2 ? "eager" : "lazy"} decoding="async" width={1536} height={1024} className="h-full w-full object-cover" />
+                      <img src={halftoneArtwork(`archive/case/${st.id}`)} alt="" loading={i < 2 ? "eager" : "lazy"} decoding="async" width={1536} height={1024} className="h-full w-full object-cover" />
                     </div>
                     <div className="sm:col-span-4 flex flex-col">
                       <p className="text-muted-foreground text-[14.5px] leading-[1.75] font-light">{s.subtitle}</p>

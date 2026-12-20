@@ -1,11 +1,13 @@
+import { halftoneArtwork, halftoneDescription } from "@/lib/halftone-artwork";
 import ScrollReveal from "@/components/ScrollReveal";
 import { useSEO } from "@/hooks/use-seo";
-import diagnoseImg from "@/assets/photos/system-diagnose.jpg";
-import strategyImg from "@/assets/photos/system-strategy.jpg";
-import operationsImg from "@/assets/photos/system-operations.jpg";
-import activateImg from "@/assets/photos/system-activate.jpg";
-import optimizeImg from "@/assets/photos/system-optimize.jpg";
-import compoundImg from "@/assets/photos/system-compound.jpg";
+
+const diagnoseImg = halftoneArtwork("process/system-diagnose");
+const strategyImg = halftoneArtwork("process/system-strategy");
+const operationsImg = halftoneArtwork("process/system-operations");
+const activateImg = halftoneArtwork("process/system-activate");
+const optimizeImg = halftoneArtwork("process/system-optimize");
+const compoundImg = halftoneArtwork("process/system-compound");
 
 interface Stage {
   number: string;
@@ -135,7 +137,7 @@ const Process = () => {
                   </p>
                 </div>
                 <div className="lg:col-span-6 overflow-hidden aspect-[3/2]">
-                  <img src={stage.image} alt={stage.imageAlt} width={1536} height={1024} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.025]" />
+                  <img src={stage.image} alt={halftoneDescription} width={1536} height={1024} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.025]" />
                 </div>
               </div>
             </ScrollReveal>

@@ -1,9 +1,11 @@
+import { halftoneArtwork, halftoneDescription } from "@/lib/halftone-artwork";
 import { useSEO } from "@/hooks/use-seo";
-import systemImg from "@/assets/photos/editorial/about-whole-system.jpg";
-import bridgeImg from "@/assets/photos/editorial/bridge.jpg";
-import archiveImg from "@/assets/photos/editorial/archive-drawers.jpg";
-import nautilusImg from "@/assets/photos/editorial/nautilus.jpg";
 import "@/styles/about.css";
+
+const systemImg = halftoneArtwork("about/editorial/about-whole-system");
+const bridgeImg = halftoneArtwork("about/editorial/bridge");
+const archiveImg = halftoneArtwork("about/editorial/archive-drawers");
+const nautilusImg = halftoneArtwork("about/editorial/nautilus");
 
 const ABOUT_DESCRIPTION =
   "BitwellForge is a Revenue Infrastructure consulting firm helping agencies, consultants, coaches, and B2B service businesses strengthen the systems behind durable commercial growth.";
@@ -87,7 +89,7 @@ const About = () => {
           <p>A business may attract attention without converting it into qualified demand. It may win new work while placing increasing pressure on delivery. It may introduce new tools without improving the decisions those tools are meant to support.</p>
           <p>We approach these questions as connected parts of one commercial system. The aim is to understand what is constraining progress, which relationships need strengthening, and where a considered intervention can make the wider structure more useful.</p>
         </div>
-        <img src={systemImg} alt="Engraved compass and botanical paper fragments forming one whole on pale blue, with an orange accent" width={1264} height={848} loading="eager" decoding="async" className="about-practice-image" />
+        <img src={systemImg} alt={halftoneDescription} width={1264} height={848} loading="eager" decoding="async" className="about-practice-image" />
       </section>
 
       <section className="about-editorial" aria-labelledby="businesses-heading">
@@ -97,7 +99,7 @@ const About = () => {
           <p>For founders and operators, growth often brings a different kind of complexity. Acquisition becomes harder to coordinate. Commercial knowledge remains concentrated in a few people. Sales and delivery develop at different speeds.</p>
           <p>Our focus is the infrastructure beneath those pressures. That means looking beyond an individual channel or tool to understand how the business creates opportunity, qualifies demand, manages commitments, and supports the work that follows.</p>
         </div>
-        <img src={bridgeImg} alt="Steel bridge truss on a paper collage with a cobalt blue accent" width={1376} height={768} loading="lazy" decoding="async" className="about-editorial-image" />
+        <img src={bridgeImg} alt={halftoneDescription} width={1376} height={768} loading="lazy" decoding="async" className="about-editorial-image" />
       </section>
 
       <section className="about-systems" aria-labelledby="systems-heading">
@@ -126,7 +128,7 @@ const About = () => {
           <p>Diagnosis informs architecture. Before adding activity or implementing tools, the work establishes how the parts should connect, what needs to change, and which priorities should come first.</p>
           <p>Engineering and activation then translate that direction into working systems. Optimization uses feedback to revisit assumptions and improve the structure. Compounding means carrying that learning forward rather than treating each improvement as an isolated project.</p>
         </div>
-        <img src={archiveImg} alt="Open wooden archive drawer with organized paper records and a blue paper accent" width={1152} height={768} loading="lazy" decoding="async" className="about-editorial-image" />
+        <img src={archiveImg} alt={halftoneDescription} width={1152} height={768} loading="lazy" decoding="async" className="about-editorial-image" />
       </section>
 
       <section className="about-capabilities" aria-labelledby="capabilities-heading">
@@ -148,7 +150,7 @@ const About = () => {
           <p>We treat measurement as a way to learn, not simply to report activity. Leading indicators and operating feedback help test whether the original diagnosis still holds and whether priorities need to change.</p>
           <p>Durability comes from that relationship between structure and learning. As the business develops, its infrastructure should provide a clearer basis for the next decision rather than demand a fresh start each time.</p>
         </div>
-        <img src={nautilusImg} alt="Sectioned nautilus shell revealing its expanding chambers in an olive and paper collage" width={1152} height={768} loading="lazy" decoding="async" className="about-editorial-image" />
+        <img src={nautilusImg} alt={halftoneDescription} width={1152} height={768} loading="lazy" decoding="async" className="about-editorial-image" />
       </section>
 
       <section className="about-principles" aria-label="Our approach">
