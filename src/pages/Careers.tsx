@@ -196,6 +196,7 @@ const ApplyDialog = ({ mandate, onClose }: { mandate: Mandate | null; onClose: (
   const [done, setDone] = useState(false);
   const honey = useRef<HTMLInputElement>(null);
   const submissionId = useRef(crypto.randomUUID());
+  const retryToken = useRef(Array.from(crypto.getRandomValues(new Uint8Array(32)), (byte) => byte.toString(16).padStart(2, "0")).join(""));
 
   const close = () => {
     onClose();
@@ -205,6 +206,7 @@ const ApplyDialog = ({ mandate, onClose }: { mandate: Mandate | null; onClose: (
       setFile(null);
       setDone(false);
       submissionId.current = crypto.randomUUID();
+      retryToken.current = Array.from(crypto.getRandomValues(new Uint8Array(32)), (byte) => byte.toString(16).padStart(2, "0")).join("");
     }, 300);
   };
 
@@ -244,6 +246,7 @@ const ApplyDialog = ({ mandate, onClose }: { mandate: Mandate | null; onClose: (
     const fd = new FormData();
     fd.append("role_id", mandate.id);
     fd.append("submission_id", submissionId.current);
+    fd.append("retry_token", retryToken.current);
     fd.append("role_title", mandate.title);
     Object.entries(r.data).forEach(([k, v]) => fd.append(k, v));
     fd.append("website", honey.current?.value ?? "");

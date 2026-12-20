@@ -1,3 +1,10 @@
+## Selected security findings
+- [ ] Secure checkout ownership and paid-access assignment
+- [ ] Restrict booking invitations, inquiry status changes, entitlement checks and purchase-status lookups
+- [ ] Enforce affiliate approval and immediate resource-access revocation
+- [ ] Enforce entitlement expiration in Vault listings, downloads and storage policies
+- [ ] Test affected security paths and update only the selected finding statuses
+
 ## December 2026 Insights and sitemap
 - [x] Remove deleted public pages from sitemap generation and include the Revenue Infrastructure Audit
 - [x] Add two original, sourced December 2026 Insights to the site; live publishing remains a separate action

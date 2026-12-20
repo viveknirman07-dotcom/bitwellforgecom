@@ -1,6 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { sendTemplateEmail } from '../_shared/transactional-email-templates/send-email.ts'
 import { clientIp, rateLimit } from '../_shared/db.ts'
+import { hashRetryToken, validRetryToken } from '../_shared/submission-retry.ts'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -26,27 +27,31 @@ Deno.serve(async (req) => {
   if (g('website')) return json({ ok: true }) // honeypot
   const name = g('name'), email = g('email'), phone = g('phone'), company = g('company'), challenge = g('challenge')
   let service = g('service'); if (!SERVICES.has(service)) service = 'General Inquiry'
-  const id = g('submission_id')
+  const id = g('submission_id'), retryToken = g('retry_token')
   if (!name || name.length > 100) return json({ error: 'Please enter your name' }, 400)
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 255) return json({ error: 'Please enter a valid email' }, 400)
   if (!/^[0-9+()\s.-]{6,32}$/.test(phone)) return json({ error: 'Please enter a valid phone number' }, 400)
   if (company.length > 120) return json({ error: 'Company name is too long' }, 400)
   if (!challenge || challenge.length > 1000) return json({ error: 'Please describe your challenge in under 1000 characters' }, 400)
   if (!UUID.test(id)) return json({ error: 'Invalid submission reference' }, 400)
+  if (!validRetryToken(retryToken)) return json({ error: 'Invalid submission credential' }, 400)
+  const retryTokenHash = await hashRetryToken(retryToken)
 
-  const fields = 'id, full_name, email, phone, company, service, challenge'
+  const fields = 'id, full_name, email, phone, company, service, challenge, retry_token_hash'
   const { data: prev, error: lookErr } = await db.from('contact_inquiries').select(fields).eq('id', id).maybeSingle()
   if (lookErr) return json({ error: 'Could not check submission' }, 500)
   if (prev && (prev.email !== email || prev.full_name !== name)) return json({ error: 'Submission reference already used' }, 409)
+  if (prev && prev.retry_token_hash !== retryTokenHash) return json({ error: 'Submission retry is not authorized' }, 403)
 
   let row = prev
   if (!row) {
     if (!(await rateLimit('contact-inquiry', clientIp(req), 5, 86400))) return json({ error: 'Too many enquiries today. Please email business@bitwellforge.com directly.' }, 429)
     const { data, error } = await db.from('contact_inquiries')
-      .insert({ id, full_name: name, email, phone, company: company || null, service, challenge }).select(fields).single()
+      .insert({ id, full_name: name, email, phone, company: company || null, service, challenge, retry_token_hash: retryTokenHash }).select(fields).single()
     if (error?.code === '23505') {
       const { data: c } = await db.from('contact_inquiries').select(fields).eq('id', id).maybeSingle()
-      if (c?.email === email && c?.full_name === name) row = c
+      if (c?.email === email && c?.full_name === name && c.retry_token_hash === retryTokenHash) row = c
+      else return json({ error: 'Submission retry is not authorized' }, 403)
     } else if (!error) row = data
     if (!row) return json({ error: 'Could not record enquiry' }, 500)
   }

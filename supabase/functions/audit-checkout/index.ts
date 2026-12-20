@@ -1,6 +1,6 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { z } from 'npm:zod@3.23.8'
-import { admin, clientIp, logActivity, rateLimit } from '../_shared/db.ts'
+import { admin, clientIp, logActivity, rateLimit, requireUser } from '../_shared/db.ts'
 import { paypalConfigured, paypalFetch } from '../_shared/paypal.ts'
 import { AUDIT_PRICE_USD, AUDIT_SITE, AUDIT_SLUG } from '../_shared/audit.ts'
 
@@ -23,12 +23,18 @@ Deno.serve(async (req) => {
     const p = Body.safeParse(await req.json().catch(() => null))
     if (!p.success) return json({ error: 'Please enter your name and a valid email.' }, 400)
     const { email, full_name, provider } = p.data
+    const user = await requireUser(req)
+    if (!user) return json({ error: 'Please sign in before starting checkout.' }, 401)
+    const { data: authData } = await db.auth.admin.getUserById(user.id)
+    if (!authData.user?.email_confirmed_at || authData.user.email?.toLowerCase() !== email.toLowerCase()) {
+      return json({ error: 'Checkout email must match your verified account email.' }, 403)
+    }
     const { data: product } = await db.from('products').select('id, name').eq('slug', AUDIT_SLUG).eq('is_active', true).maybeSingle()
     if (!product) return json({ error: 'The audit is not available right now.' }, 503)
 
     // Amount is fixed server-side; the browser never sends a price.
     const { data: order, error } = await db.from('orders').insert({
-      email: email.toLowerCase(), full_name, product_id: product.id, amount_inr: 0,
+      user_id: user.id, email: email.toLowerCase(), full_name, product_id: product.id, amount_inr: 0,
       display_currency: 'USD', display_amount: AUDIT_PRICE_USD, original_display_amount: AUDIT_PRICE_USD,
       commissionable_amount_usd: AUDIT_PRICE_USD, provider, status: 'pending', metadata: { ip, product: AUDIT_SLUG },
     }).select('id').single()

@@ -83,7 +83,7 @@ const FindingsPresentation = () => {
                 {([["full_name", "Name", "text"], ["email", "Business email", "email"], ["company", "Company", "text"]] as const).map(([k, l, t]) => (
                   <label key={k} className="block">
                     <span className="block text-[11px] tracking-[0.18em] uppercase text-muted-foreground">{l}</span>
-                    <input type={t} required maxLength={k === "email" ? 255 : 160} value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })} className={field} />
+                    <input type={t} required readOnly={k === "email"} aria-readonly={k === "email" ? true : undefined} maxLength={k === "email" ? 255 : 160} value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })} className={field} />
                   </label>
                 ))}
               </div>

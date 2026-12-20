@@ -1,6 +1,6 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { z } from 'npm:zod@3.23.8'
-import { admin, clientIp, logActivity, rateLimit } from '../_shared/db.ts'
+import { admin, clientIp, logActivity, rateLimit, requireUser } from '../_shared/db.ts'
 import { COUNTRY_CURRENCY, convertFromInr, convertUsd, resolveCountry, roundFor, toUsd } from '../_shared/money.ts'
 import { paypalConfigured, paypalFetch } from '../_shared/paypal.ts'
 import { capDiscountUsd, verifyAttribution } from '../_shared/affiliate.ts'
@@ -64,6 +64,12 @@ Deno.serve(async (req) => {
       })
     }
     const { email, full_name, provider, currency, pay_currency, ref, affiliate_code } = parsed.data
+    const user = await requireUser(req)
+    if (!user) return json({ error: 'Please sign in before starting checkout.' }, 401)
+    const { data: authData } = await db.auth.admin.getUserById(user.id)
+    if (!authData.user?.email_confirmed_at || authData.user.email?.toLowerCase() !== email.toLowerCase()) {
+      return json({ error: 'Checkout email must match your verified account email.' }, 403)
+    }
 
     /*
      * Attribution authority. The affiliate code is optional; a referral link,
@@ -177,6 +183,7 @@ Deno.serve(async (req) => {
     const { data: order, error: orderErr } = await db
       .from('orders')
       .insert({
+        user_id: user.id,
         email: email.toLowerCase(),
         full_name: full_name ?? null,
         product_id: product.id,

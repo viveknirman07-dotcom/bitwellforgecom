@@ -32,6 +32,7 @@ Deno.serve(async (req) => {
       .select('product_id')
       .eq('user_id', user.id)
       .is('revoked_at', null)
+      .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`)
 
     const productIds = (entitlements ?? []).map((e) => e.product_id)
     if (!isAdmin && productIds.length === 0) {

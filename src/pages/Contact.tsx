@@ -104,6 +104,7 @@ const Contact = () => {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const [submissionId, setSubmissionId] = useState(() => crypto.randomUUID());
+  const [retryToken, setRetryToken] = useState(() => Array.from(crypto.getRandomValues(new Uint8Array(32)), (byte) => byte.toString(16).padStart(2, "0")).join(""));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -111,7 +112,7 @@ const Contact = () => {
     setStatus("sending");
     setErrorMsg("");
     const { data, error } = await supabase.functions.invoke("contact-inquiry", {
-      body: { ...form, submission_id: submissionId, website: (e.currentTarget as HTMLFormElement).website?.value ?? "" },
+      body: { ...form, submission_id: submissionId, retry_token: retryToken, website: (e.currentTarget as HTMLFormElement).website?.value ?? "" },
     });
     if (error || !data?.ok) {
       let msg = "Your enquiry could not be sent. Please try again or email business@bitwellforge.com.";
@@ -123,6 +124,7 @@ const Contact = () => {
     setStatus("sent");
     setForm({ name: "", email: "", phone: "", company: "", service: "General Inquiry", challenge: "" });
     setSubmissionId(crypto.randomUUID());
+    setRetryToken(Array.from(crypto.getRandomValues(new Uint8Array(32)), (byte) => byte.toString(16).padStart(2, "0")).join(""));
   };
 
   return (

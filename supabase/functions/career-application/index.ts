@@ -1,5 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { sendTemplateEmail } from '../_shared/transactional-email-templates/send-email.ts'
+import { hashRetryToken, validRetryToken } from '../_shared/submission-retry.ts'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -43,7 +44,7 @@ Deno.serve(async (req) => {
   const linkedin = g('linkedin_url')
   const audio = g('audio_url')
   const summary = g('summary')
-  const submissionId = g('submission_id')
+  const submissionId = g('submission_id'), retryToken = g('retry_token')
   if (g('website')) return json({ ok: true }) // honeypot
 
   if (!roleId || !roleTitle || !/^[a-z0-9][a-z0-9-]{0,79}$/i.test(roleId)) return json({ error: 'Missing mandate' }, 400)
@@ -54,14 +55,18 @@ Deno.serve(async (req) => {
   if (summary.length > 3000) return json({ error: 'Summary is too long' }, 400)
   if (submissionId && !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(submissionId))
     return json({ error: 'Invalid submission reference' }, 400)
+  if (!validRetryToken(retryToken)) return json({ error: 'Invalid submission credential' }, 400)
+  const retryTokenHash = await hashRetryToken(retryToken)
 
-  const fields = 'id, role_title, full_name, email, linkedin_url, audio_url, summary, resume_path, email_status'
+  const fields = 'id, role_title, full_name, email, linkedin_url, audio_url, summary, resume_path, email_status, retry_token_hash'
   const { data: previous, error: lookupError } = submissionId
     ? await db.from('career_applications').select(fields).eq('id', submissionId).maybeSingle()
     : { data: null, error: null }
   if (lookupError) return json({ error: 'Could not check submission' }, 500)
   if (previous && (previous.email !== email || previous.full_name !== name || previous.role_title !== roleTitle))
     return json({ error: 'Submission reference already used' }, 409)
+  if (previous && previous.retry_token_hash !== retryTokenHash)
+    return json({ error: 'Submission retry is not authorized' }, 403)
 
   // Basic rate limit: 3 submissions per email per day
   const since = new Date(Date.now() - 86400000).toISOString()
@@ -86,12 +91,13 @@ Deno.serve(async (req) => {
   if (!row) {
     const { data: saved, error: insErr } = await db
       .from('career_applications')
-      .insert({ ...(submissionId ? { id: submissionId } : {}), role_id: roleId, role_title: roleTitle, full_name: name, email, linkedin_url: linkedin, audio_url: audio || null, summary: summary || null, resume_path: resumePath })
+      .insert({ ...(submissionId ? { id: submissionId } : {}), role_id: roleId, role_title: roleTitle, full_name: name, email, linkedin_url: linkedin, audio_url: audio || null, summary: summary || null, resume_path: resumePath, retry_token_hash: retryTokenHash })
       .select(fields)
       .single()
     if (insErr?.code === '23505' && submissionId) {
       const { data: concurrent } = await db.from('career_applications').select(fields).eq('id', submissionId).maybeSingle()
-      if (concurrent?.email === email && concurrent?.full_name === name && concurrent?.role_title === roleTitle) row = concurrent
+      if (concurrent?.email === email && concurrent?.full_name === name && concurrent?.role_title === roleTitle && concurrent.retry_token_hash === retryTokenHash) row = concurrent
+      else return json({ error: 'Submission retry is not authorized' }, 403)
     } else if (!insErr) row = saved
     if (!row) return json({ error: 'Could not record submission' }, 500)
   }

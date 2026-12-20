@@ -1,6 +1,6 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { z } from 'npm:zod@3.23.8'
-import { admin, clientIp, rateLimit } from '../_shared/db.ts'
+import { admin, clientIp, rateLimit, requireUser } from '../_shared/db.ts'
 
 const QuerySchema = z.object({ order: z.string().uuid() })
 
@@ -18,6 +18,8 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
 
   try {
+    const user = await requireUser(req)
+    if (!user) return json({ error: 'Unauthorized' }, 401)
     if (!(await rateLimit('order-status', clientIp(req), 120, 3600))) {
       return json({ error: 'Too many requests' }, 429)
     }
@@ -28,13 +30,13 @@ Deno.serve(async (req) => {
 
     const { data } = await admin()
       .from('orders')
-      .select('status')
+      .select('status, user_id')
       .eq('id', parsed.data.order)
       .maybeSingle()
 
-    if (!data) return json({ error: 'Not found' }, 404)
+    if (!data || data.user_id !== user.id) return json({ error: 'Not found' }, 404)
 
-    // Only the coarse status is returned: no amounts, provider, dates or email.
+    // Only the owner can retrieve the coarse status of their own order.
     return json({ status: data.status })
   } catch (e) {
     console.error('order-status', e)

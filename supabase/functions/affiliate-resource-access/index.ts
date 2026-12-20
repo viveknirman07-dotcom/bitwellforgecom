@@ -4,7 +4,6 @@ import { admin, clientIp, rateLimit, requireUser } from '../_shared/db.ts'
 import { hashIp } from '../_shared/affiliate.ts'
 
 const BUCKET = 'affiliate-materials'
-const TTL = 300
 
 const BodySchema = z.object({
   slug: z.string().trim().min(1).max(80),
@@ -59,12 +58,10 @@ Deno.serve(async (req) => {
     const resource = (resources ?? []).find((r) => r.slug === parsed.data.slug)
     if (!resource) return json({ error: 'Not found' }, 404)
 
-    const { data: signed, error } = await db.storage
-      .from(BUCKET)
-      .createSignedUrl(resource.file_path, TTL, {
-        download: parsed.data.access_type === 'DOWNLOAD' ? `${resource.slug}.pdf` : undefined,
-      })
-    if (error || !signed) return json({ error: 'Could not prepare document' }, 500)
+    // Stream only after the live active-affiliate check. No reusable bearer URL
+    // remains valid if an administrator later disables the account.
+    const { data: file, error } = await db.storage.from(BUCKET).download(resource.file_path)
+    if (error || !file) return json({ error: 'Could not prepare document' }, 500)
 
     await db.from('affiliate_resource_access').insert({
       affiliate_id: affiliate.id,
@@ -75,7 +72,14 @@ Deno.serve(async (req) => {
       user_agent: req.headers.get('user-agent'),
     })
 
-    return json({ url: signed.signedUrl, expires_in: TTL, title: resource.title })
+    return new Response(file, {
+      headers: {
+        ...corsHeaders,
+        'Content-Type': file.type || 'application/pdf',
+        'Content-Disposition': `${parsed.data.access_type === 'DOWNLOAD' ? 'attachment' : 'inline'}; filename="${resource.slug}.pdf"`,
+        'Cache-Control': 'no-store, private',
+      },
+    })
   } catch (e) {
     console.error('affiliate-resource-access', e)
     return json({ error: 'Unexpected error' }, 500)

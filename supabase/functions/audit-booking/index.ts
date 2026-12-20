@@ -64,7 +64,7 @@ Deno.serve(async (req) => {
     const { data: current } = await db.from('audit_bookings').select('id, slot_start, slot_end, meet_url, google_event_id').eq('engagement_id', eng.id).neq('status', 'cancelled').maybeSingle()
 
     if (body.action === 'slots') {
-      const prefill = { full_name: eng.full_name ?? eng.intake?.full_name ?? '', email: eng.intake?.work_email ?? eng.email, company: eng.intake?.company ?? '' }
+      const prefill = { full_name: eng.full_name ?? eng.intake?.full_name ?? '', email: eng.email, company: eng.intake?.company ?? '' }
       if (!eligible) return json({ eligible, current, prefill, slots: [], timezone: TZ })
       const slots = await freeSlots()
       return json({ eligible, current, prefill, timezone: TZ, duration_minutes: SLOT_MIN, slots: slots.map((s) => s.toISOString()) })
@@ -72,9 +72,9 @@ Deno.serve(async (req) => {
 
     if (body.action === 'book') {
       if (!eligible) return json({ error: 'Booking opens once your deliverables have been sent.' }, 400)
-      const name = String(body.full_name ?? '').trim(), email = String(body.email ?? '').trim(), company = String(body.company ?? '').trim()
+      const name = String(body.full_name ?? '').trim(), email = eng.email.trim().toLowerCase(), company = String(body.company ?? '').trim()
       if (!name || name.length > 120 || !company || company.length > 160 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 255)
-        return json({ error: 'Please enter your name, business email and company.' }, 400)
+        return json({ error: 'Please enter your name and company. Your verified checkout email will receive the invitation.' }, 400)
       const start = new Date(String(body.slot ?? ''))
       const free = await freeSlots()
       if (isNaN(start.getTime()) || !free.some((s) => s.getTime() === start.getTime())) return json({ error: 'That time is no longer available. Please choose another.' }, 409)

@@ -3,8 +3,6 @@ import { admin, logActivity } from './db.ts'
 import { recordCommission } from './affiliate.ts'
 import { AUDIT_SLUG, fulfillAudit } from './audit.ts'
 
-const SITE_URL = Deno.env.get('SITE_URL') ?? 'https://bitwellforgecom.lovable.app'
-
 async function logEmail(
   recipient: string,
   template: string,
@@ -42,53 +40,19 @@ function confirmationData(opts: { name: string | null; currency: string; amount:
   return opts
 }
 
-/**
- * Ensures an auth user exists for the buyer.
- * New buyers receive a Supabase-delivered invite that doubles as the
- * "account created" + "set your password" email.
- */
-async function ensureUser(email: string, fullName: string | null) {
+/** Resolve only an existing, mailbox-verified identity for a legacy order. */
+async function ensureUser(email: string) {
   const db = admin()
   const normalized = email.trim().toLowerCase()
 
-  // Match only against verified sign-in identities, never editable profile emails.
-  const { data: created, error } = await db.auth.admin.createUser({
-    email: normalized,
-    email_confirm: true,
-    user_metadata: { full_name: fullName },
-  })
-
-  if (error || !created?.user) {
-    // The address may already exist in auth without a profile row.
-    for (let page = 1; page <= 50; page++) {
-      const { data: list } = await db.auth.admin.listUsers({ page, perPage: 200 })
-      const match = list?.users?.find((u) => u.email?.toLowerCase() === normalized)
-      if (match) return { userId: match.id, created: false }
-      if (!list?.users || list.users.length < 200) break
-    }
-    throw new Error(`Unable to provision account: ${error?.message}`)
+  for (let page = 1; page <= 50; page++) {
+    const { data: list, error } = await db.auth.admin.listUsers({ page, perPage: 200 })
+    if (error) throw new Error('Unable to verify the buyer account')
+    const match = list?.users?.find((u) => u.email?.toLowerCase() === normalized && u.email_confirmed_at)
+    if (match) return { userId: match.id }
+    if (!list?.users || list.users.length < 200) break
   }
-
-  // Deliver a password-set link through the Supabase mailer.
-  try {
-    const { data: link, error: linkErr } = await db.auth.admin.generateLink({
-      type: 'recovery',
-      email: normalized,
-      options: { redirectTo: `${SITE_URL}/reset-password` },
-    })
-    await logEmail(
-      normalized,
-      'account_created',
-      'Your Forge Vault access is ready',
-      linkErr ? 'failed' : 'sent',
-      linkErr?.message,
-      { action_link_generated: Boolean(link) },
-    )
-  } catch (e) {
-    await logEmail(normalized, 'account_created', 'Your Forge Vault access is ready', 'failed', String(e))
-  }
-
-  return { userId: created.user.id, created: true }
+  throw new Error('The buyer must verify their account before paid access can be assigned')
 }
 
 /**
@@ -112,8 +76,13 @@ export async function fulfillOrder(orderId: string) {
   }
 
   let userId = order.user_id as string | null
-  if (!userId) {
-    const res = await ensureUser(order.email, order.full_name)
+  if (userId) {
+    const { data: authData } = await db.auth.admin.getUserById(userId)
+    if (!authData.user?.email_confirmed_at || authData.user.email?.toLowerCase() !== String(order.email).toLowerCase()) {
+      throw new Error('The order email does not match the verified buyer account')
+    }
+  } else {
+    const res = await ensureUser(order.email)
     userId = res.userId
     await db.from('orders').update({ user_id: userId }).eq('id', order.id)
   }

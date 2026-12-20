@@ -131,7 +131,7 @@ Deno.serve(async (req) => {
             full_name: parsed.data.full_name,
             email: (user.email ?? '').toLowerCase(),
             country_code: parsed.data.country_code ?? null,
-            status: 'active',
+            status: 'pending',
             terms_accepted_at: new Date().toISOString(),
           })
           .select('*')
@@ -148,7 +148,7 @@ Deno.serve(async (req) => {
       await db.from('email_logs').insert({
         recipient: created.email,
         template: 'affiliate_account_created',
-        subject: 'Your BitwellForge affiliate account is active',
+        subject: 'Your BitwellForge affiliate application is pending review',
         status: 'sent',
         metadata: { affiliate_id: created.id },
       })
