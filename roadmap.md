@@ -1,9 +1,3 @@
-## Exact supplied brand mark
-- [x] Replace shared website and email marks with the exact supplied artwork and create app/social icons
-- [x] Preserve the specified SEO title and description across static and homepage metadata
-- [x] Verify mobile, tablet and desktop marks in both themes, icons and all 16 email templates
-- [x] Deploy updated email senders and save verified changes; actual inbox rendering was not checked for this mark update
-
 ## Selected security findings
 - [x] Clear audit confirmation credentials when the signed-in account changes; verify the review follow-up
 - [x] Secure checkout ownership and paid-access assignment

@@ -213,9 +213,9 @@ const Index = () => {
   const reduced = useReducedMotion();
 
   useSEO({
-    title: "BitwellForge | Business Consulting & Professional Services",
+    title: "BitwellForge | Consulting & Professional Services",
     description:
-      "BitwellForge advises service businesses on commercial architecture, unit economics, and the structural constraints holding back scale.",
+      "BitwellForge advises service businesses on the structural constraints governing commercial performance, identifying the interdependencies that impede growth across strategy, acquisition, operations, and digital execution.",
     canonicalPath: "/",
   });
 

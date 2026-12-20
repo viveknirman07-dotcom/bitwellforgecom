@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import socialImage from "@/assets/brand/bitwellforge-social.png.asset.json";
 
 interface SEOOptions {
   title: string;
@@ -15,7 +14,7 @@ interface SEOOptions {
 
 const SITE_URL = "https://www.bitwellforge.com";
 const DEFAULT_OG_IMAGE =
-  `${SITE_URL}${socialImage.url}`;
+  "https://storage.googleapis.com/gpt-engineer-file-uploads/nhvvmPareMZp5Areto5BYur31l62/social-images/social-1771953048264-JPEG_image-477F-B949-86-0.webp";
 
 const setMeta = (selector: string, attr: "name" | "property", key: string, content: string) => {
   let el = document.head.querySelector<HTMLMetaElement>(selector);
