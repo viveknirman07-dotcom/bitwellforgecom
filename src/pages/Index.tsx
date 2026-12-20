@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useSEO } from "@/hooks/use-seo";
+import HalftoneWave from "@/components/home/HalftoneWave";
 import { articles } from "@/pages/Insights";
 import { caseStudies } from "@/lib/case-studies-data";
 import heroWide from "@/assets/photos/horizon-hero-wide.jpg";
@@ -242,6 +243,9 @@ const Index = () => {
               </h1>
             </div>
           </Reveal>
+        </div>
+        <div className="relative w-full aspect-[5/3] md:aspect-[5/2] overflow-hidden mb-24 md:mb-40">
+          <HalftoneWave className="absolute inset-0" />
         </div>
       </section>
 

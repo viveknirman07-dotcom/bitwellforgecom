@@ -1,3 +1,8 @@
+## Living halftone-wave artwork
+- [x] Prepare genuinely animated monochrome artwork matching the supplied dot-wave reference
+- [x] Place below the homepage introduction; preserve the existing opening visual and other sections
+- [x] Verify crisp rendering and continuous motion on phone, tablet and desktop, including reduced motion
+
 ## Selected security findings
 - [x] Clear audit confirmation credentials when the signed-in account changes; verify the review follow-up
 - [x] Secure checkout ownership and paid-access assignment
