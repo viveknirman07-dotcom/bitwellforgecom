@@ -14,7 +14,7 @@ interface SEOOptions {
 
 const SITE_URL = "https://www.bitwellforge.com";
 const DEFAULT_OG_IMAGE =
-  "https://www.bitwellforge.com/__l5e/assets-v1/f1091bf1-22c2-4678-b523-beebf1425e78/bitwellforge-social.jpg";
+  "https://storage.googleapis.com/gpt-engineer-file-uploads/nhvvmPareMZp5Areto5BYur31l62/social-images/social-1771953048264-JPEG_image-477F-B949-86-0.webp";
 
 const setMeta = (selector: string, attr: "name" | "property", key: string, content: string) => {
   let el = document.head.querySelector<HTMLMetaElement>(selector);
