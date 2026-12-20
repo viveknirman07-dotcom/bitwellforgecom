@@ -5,6 +5,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useDarkMode } from "@/hooks/use-dark-mode";
 import { hasActiveOpenings } from "@/data/jobs";
 import { Button } from "@/components/ui/button";
+import brandMark from "@/assets/brand/bitwellforge-mark.png.asset.json";
 
 type Mega = { heading: string; intro: string; links: { label: string; href: string }[] };
 
@@ -116,8 +117,8 @@ const Header = () => {
       </div>
 
       <nav className="max-w-[1440px] mx-auto px-4 md:px-8 lg:px-10 h-16 lg:h-[76px] flex items-center justify-between gap-6" aria-label="Main">
-        <Link to="/" className="brand-name font-heading text-[22px] lg:text-[26px] font-semibold tracking-tight text-foreground shrink-0">
-          BitwellForge
+        <Link to="/" className="inline-flex shrink-0 bg-white" aria-label="BitwellForge" data-visual-loading-exempt>
+          <img src={brandMark.url} alt="BitwellForge" width={1530} height={1016} className="block h-12 lg:h-14 w-auto object-contain" />
         </Link>
 
         <ul className="hidden lg:flex items-center gap-8 h-full">

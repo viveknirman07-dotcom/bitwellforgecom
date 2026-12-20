@@ -1,14 +1,14 @@
 import * as React from 'npm:react@18.3.1'
 import { Hr, Img, Link, Section, Text } from 'npm:@react-email/components@0.0.22'
 
-import wordmark from './email-assets/bitwellforge-email-wordmark.jpg.asset.json' with { type: 'json' }
+import wordmark from './email-assets/bitwellforge-email-mark.png.asset.json' with { type: 'json' }
 
 export const SITE = 'https://www.bitwellforge.com'
 export const PRIVACY_URL = `${SITE}/privacy`
 export const NAVY = '#000000'
 export const MUTED = '#444444'
 // Use installed sans-serif fonts rather than web-font rules stripped by Gmail.
-// The wordmark remains the original artwork, independent of message typography.
+// The exact supplied monogram is independent of message typography.
 export const BODY_FONT = 'Arial, Helvetica, sans-serif'
 export const DISPLAY_FONT = BODY_FONT
 export const LIGHT_BRAND_URL = `${SITE}${wordmark.url}`
